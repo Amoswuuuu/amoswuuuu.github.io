@@ -284,3 +284,38 @@
 @media (prefers-reduced-motion: reduce) {
   .collections-page *, .collections-page *::before, .collections-page *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* Annual pages share the archive timeline and the current theme's colors. */
+.collections-review-link { color: var(--link); font-size: 12px; padding: 7px 2px; }
+.collections-review-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.collections-year > header:has(.collections-review-link) { flex-wrap: wrap; gap: 6px 12px; }
+.year-review { max-width: 960px; }
+.year-review-back { display: inline-block; color: var(--link); font-size: 13px; padding-block: 6px; margin-bottom: 20px; }
+.year-review-years { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 18px; border-bottom: 1px solid var(--rule); }
+.year-review-years a { display: grid; place-items: center; min-height: 42px; padding-inline: 14px; border: 1px solid transparent; border-radius: 7px; font-variant-numeric: tabular-nums; }
+.year-review-years a:hover { background: var(--hover); color: var(--link); }
+.year-review-years a[aria-current=page] { background: var(--surface); border-color: var(--rule); color: var(--link); font-weight: 650; }
+.year-review-distribution, .year-review-topics { padding-block: 28px; border-bottom: 1px solid var(--rule); }
+.year-review h2 { font: 650 22px/1.4 var(--wen); }
+.year-review-chart { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; list-style: none; padding: 0; margin-top: 22px; }
+.year-review-chart li { min-width: 0; }
+.year-review-chart li > :is(a, span) { display: grid; grid-template-rows: 22px 88px 26px; justify-items: center; align-items: end; gap: 5px; padding: 8px 2px; border-radius: 7px; color: var(--soft); font-size: 12px; font-variant-numeric: tabular-nums; }
+.year-review-chart a:hover, .year-review-chart a:focus-visible { background: var(--hover); color: var(--link); }
+.year-review-chart b { font-weight: 600; color: var(--text); }
+.year-review-bar { width: min(26px, 80%); height: max(2px, calc(var(--month-strength) * 88px)); border-radius: 4px 4px 0 0; background: var(--accent); }
+.year-review-inactive .year-review-bar { background: var(--rule); }
+.year-review-topics ul { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin-top: 17px; }
+.year-review-topics li { max-width: 100%; }
+.year-review-topics li a { display: flex; gap: 16px; align-items: center; min-height: 44px; padding: 8px 13px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
+.year-review-topics li a:hover { border-color: var(--accent); color: var(--link); }
+.year-review-topics li a span:last-child { color: var(--soft); font-size: 12px; white-space: nowrap; }
+.year-review-topics p { color: var(--soft); margin-top: 14px; }
+.year-review-months { padding-top: 30px; }
+.year-review-months > section { scroll-margin-top: calc(var(--offset) + 24px); }
+@media (max-width: 620px) {
+  .year-review-chart { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 16px; }
+  .year-review-chart li > :is(a, span) { min-height: 140px; }
+  .year-review-years { gap: 5px; }
+  .year-review-years a { padding-inline: 11px; }
+  .year-review .collections-heading dl { justify-content: space-between; gap: 12px; }
+}

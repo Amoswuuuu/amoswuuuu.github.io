@@ -226,3 +226,17 @@
   .cats a { gap: 7px; }
   .tags a:nth-child(n+3) { display: none; }
 }
+
+/* Keep each label with its value, including unavailable remote counters. */
+.sidebar dl.site-info { display: grid; grid-template-columns: minmax(0,1fr); }
+.site-info-pair { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px 12px; align-items: baseline; min-width: 0; }
+.sidebar .site-info-pair dd { overflow-wrap: anywhere; min-width: 0; }
+.sidebar .site-info[data-stat-style=block] { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.site-info[data-stat-style=block] .site-info-pair { grid-template-columns: minmax(0,1fr); gap: 4px; padding: 10px 8px; background: var(--tint); border-radius: 7px; text-align: center; }
+.sidebar .site-info[data-stat-style=block] dd { text-align: center; color: var(--ink); font-weight: 600; }
+.sidebar .site-info [data-counter][data-state=error] { color: var(--soft); font-weight: 400; }
+.tag-expansion { margin-top: 10px; }
+.tag-expansion > summary { cursor: pointer; color: var(--link); font-size: 13px; padding-block: 6px; }
+.tag-expansion > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+.tag-expansion > .cloud { margin-top: 6px; }
+.tag-expansion:not([open]) .tags-collapse, .tag-expansion[open] .tags-expand { display: none; }

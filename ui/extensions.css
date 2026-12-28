@@ -14,4 +14,15 @@
 .prose .diagram-source > summary { display: inline-block; color: var(--link); font: 13px/1.6 var(--ui); }
 .prose .diagram-source > summary::-webkit-details-marker { display: none; }
 .prose .md-diagram .code-block { margin-top: .6em; text-align: left; }
+.inkwell-demo { margin: 1.35em auto; max-width: 100%; }
+.inkwell-demo iframe { display: block; width: 100%; border: 0; border-radius: 12px; }
+.inkwell-demo figcaption, .inkwell-demo [role=status] {
+  margin: 10px 0 0;
+  color: var(--soft);
+  font: 14px/1.75 var(--ui);
+}
+.inkwell-demo [role=status] { border-left: 2px solid var(--rule); padding-left: 12px; }
+@media print {
+  .inkwell-demo iframe, .inkwell-demo [role=status] { display: none; }
+}
 .prose .md-diagram pre { text-align: left; }

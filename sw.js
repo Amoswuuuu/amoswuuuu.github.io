@@ -1,9 +1,10 @@
 // Network first. Let the browser activate a new worker after the last old tab closes.
-const VERSION = '2.0.0';
+const VERSION = '2.1.0';
 const CACHE_NAME = 'inkwell-v' + VERSION;
 const OFFLINE = '/offline/';
 const ESSENTIALS = [
-  '/', OFFLINE, '/manifest.json', '/logo.svg', '/ui/icons.svg',
+  '/', OFFLINE, '/ui/icons.svg',
+  ...['manifest.json', 'logo.svg', 'logo.png', 'favicon.ico'].map(file => `/${file}?v=${VERSION}`),
   ...['layout.css', 'site.css', 'theme.js', 'site.js'].map(file => `/ui/${file}?v=${VERSION}`),
   '/ui/search.js',
 ];

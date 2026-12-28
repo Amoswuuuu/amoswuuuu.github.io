@@ -87,28 +87,8 @@ const banner = document.querySelector('.banner');
 const masthead = document.querySelector('.top');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 if (banner) {
-  const switcher = byId('scene-switch');
-  const hills = banner.querySelector('.hills img');
-  async function changeScene(scene) {
-    if (!hills || !switcher) return;
-    if (scene === 'hills' && !hills.hasAttribute('src')) {
-      hills.src = innerWidth <= 700 ? hills.dataset.small : hills.dataset.src;
-      try {
-        await hills.decode();
-      } catch {
-        hills.removeAttribute('src');
-        return;
-      }
-    }
-    banner.dataset.scene = scene;
-    switcher.setAttribute('aria-pressed', String(scene === 'hills'));
-    switcher.title = scene === 'hills' ? '切换至主背景' : '切换至第二张背景';
-    try { localStorage.setItem('inkwell-scene', scene); } catch {}
-  }
-  let saved;
-  try { saved = localStorage.getItem('inkwell-scene'); } catch {}
-  changeScene(saved === 'hills' ? 'hills' : 'lake');
-  switcher?.addEventListener('click', () => changeScene(banner.dataset.scene === 'lake' ? 'hills' : 'lake'));
+  import('./landscapes.js').then(({ initLandscapes }) => initLandscapes(banner))
+    .catch(error => console.warn('Background gallery is unavailable.', error));
 }
 
 const headerImage = banner ?? document.querySelector('#reading > .story-cover');

@@ -164,25 +164,75 @@ kbd { font: 11px/1.45 var(--ui); background: var(--key); margin-left: 11px; padd
 }
 .scene, .banner::after { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .scene { opacity: 0; transition: opacity .65s ease; transform: translateY(var(--parallax)); }
-.banner[data-scene=lake] .lake, .banner[data-scene=hills] .hills { opacity: 1; }
+.banner .scene.is-active { opacity: 1; }
 .scene img { width: 100%; height: 100%; object-fit: cover; animation: landscape-in 1.45s var(--curve) both; }
-.lake img { object-position: center 42%; }
-.hills img { object-position: center 47%; }
+.banner .scene img { object-position: center 47%; }
 .banner::after {
   content: '';
-  background: linear-gradient(180deg, #061326a8 0%, #0d233935 40%, #10243748 75%, #081a3094),
-              radial-gradient(ellipse 35% 64% at 50% 53%,#1222394d,transparent);
+  background: linear-gradient(180deg, #061326b8 0%, #0d23396b 40%, #10243770 75%, #081a30a8),
+              radial-gradient(ellipse 45% 85% at 50% 53%, #06142b85, transparent);
 }
 .banner-content { height: 100%; position: relative; display: grid; place-items: center; padding-top: 29px; }
-.mast { text-align: center; text-shadow: 0 1px 16px #07101e70; }
+.mast { text-align: center; text-shadow: 0 1px 5px #061122, 0 2px 18px #061122b3; }
 .mast h1 { font: 650 clamp(37px, 3.45vw, 51px)/1.22 var(--wen); letter-spacing: -.75px; animation: arrive .64s var(--curve) both; }
 .mast p { margin-top: 11px; font: 17px/1.6 var(--wen); letter-spacing: .13em; animation: arrive .74s .07s var(--curve) both; }
 .scroll-cue { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; justify-content: center; padding: 6px 16px; }
 .scroll-cue .ico { width: 22px; height: 22px; animation: cue 2s ease-in-out 3; }
-#scene-switch { position: absolute; right: 0; bottom: 14px; font-size: 12px; color: #fff; opacity: .79; gap: 7px; padding: 7px 0 7px 10px; }
+#scene-switch { position: absolute; right: 0; bottom: 14px; min-height: 44px; font-size: 12px; color: #fff; gap: 7px; padding: 8px 12px; border: 1px solid #ffffff40; border-radius: 999px; background: #06142670; backdrop-filter: blur(10px); }
 #scene-switch .ico { width: 15px; height: 15px; }
-#scene-switch:hover { opacity: 1; }
+#scene-switch:hover { background: #061426a8; border-color: #ffffff80; }
 #scene-switch:hover .ico { transform: rotate(-6deg); }
+.landscape-picker {
+  width: min(880px, calc(100vw - 40px));
+  max-width: none;
+  max-height: min(760px, calc(100dvh - 48px));
+  padding: 0;
+  margin: auto;
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 28px 100px #030e2859;
+}
+.landscape-picker[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; animation: drop-in .22s var(--curve); }
+.landscape-picker::backdrop { background: #06132699; backdrop-filter: blur(8px); }
+.landscape-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 24px 18px; }
+.landscape-heading h2 { font: 600 23px/1.4 var(--wen); }
+.landscape-heading p { color: var(--soft); font-size: 13px; margin-top: 4px; }
+.landscape-close { width: 44px; height: 44px; border-radius: 50%; background: var(--tint); }
+.landscape-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: 12px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 24px 20px;
+  scroll-padding: 8px;
+  scrollbar-width: thin;
+}
+.landscape-tile { position: relative; display: block; isolation: isolate; aspect-ratio: 8 / 5; overflow: hidden; border-radius: 10px; background: var(--tint); color: #fff; outline-offset: 3px; }
+.landscape-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s var(--curve); }
+.landscape-tile::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(transparent 35%, #03162ec9); border-radius: inherit; }
+.landscape-tile:hover img { transform: scale(1.045); }
+.landscape-tile[aria-pressed=true] { outline: 2px solid var(--accent); }
+.landscape-tile:focus-visible { outline: 3px solid var(--accent); }
+.landscape-label { position: absolute; z-index: 1; bottom: 8px; left: 10px; font-size: 12px; font-weight: 600; letter-spacing: .04em; font-variant-numeric: tabular-nums; text-shadow: 0 1px 4px #03162e; }
+.landscape-check { position: absolute; z-index: 1; display: none; place-items: center; top: 8px; right: 8px; width: 23px; height: 23px; border-radius: 50%; background: #fff; color: #235db7; font-size: 14px; font-weight: 700; box-shadow: 0 2px 8px #03162e33; }
+.landscape-tile[aria-pressed=true] .landscape-check { display: grid; }
+.landscape-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 24px; border-top: 1px solid var(--rule); }
+.landscape-footer p { color: var(--soft); font-size: 12px; }
+.landscape-reset { flex: none; min-height: 44px; padding: 8px 14px; border-radius: 8px; background: var(--tint); color: var(--link); font-size: 13px; }
+.landscape-reset:hover { background: var(--hover); }
+@media (max-width: 600px) {
+  .landscape-picker { width: calc(100vw - 20px); max-height: calc(100dvh - 24px); border-radius: 14px; }
+  .landscape-heading { padding: 16px; }
+  .landscape-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 4px 16px 16px; }
+  .landscape-footer { gap: 10px; padding: 10px 16px max(10px, env(safe-area-inset-bottom)); }
+}
+
 .footer { color: var(--soft); border-top: 1px solid var(--rule); padding: 23px var(--edge) 27px; font-size: 13px; }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; max-width: var(--max); margin: auto; gap: 14px; }
 .footer-inner a { color: var(--text); }
@@ -217,9 +267,6 @@ kbd { font: 11px/1.45 var(--ui); background: var(--key); margin-left: 11px; padd
   #search-btn span { display: none; }
   .banner { height: 252px; }
 }
-@media (max-width: 700px) {
-  .lake img { scale: 1.42; transform-origin: 46% 43%; }
-}
 @media (max-width: 600px) {
   :root { --edge: 16px; }
   .brand { font-size: 20px; }
@@ -228,9 +275,8 @@ kbd { font: 11px/1.45 var(--ui); background: var(--key); margin-left: 11px; padd
   .banner-content { padding-top: 20px; }
   .mast h1 { font-size: clamp(29px, 8.1vw, 34px); }
   .mast p { font-size: 14px; margin-top: 7px; }
-  .lake img { object-position: center 48%; }
   .scroll-cue { bottom: 7px; }
-  #scene-switch { bottom: 6px; padding: 9px; }
+  #scene-switch { bottom: 6px; min-width: 44px; padding: 9px; }
   #scene-switch span { display: none; }
   #scene-switch .ico { width: 18px; height: 18px; }
   .footer { padding-block: 21px 35px; }
