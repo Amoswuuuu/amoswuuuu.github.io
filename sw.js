@@ -1,97 +1,42 @@
-// Service Worker for Inkwell Blog - Network-First Strategy
-// Version: generated from build timestamp
-const CACHE_NAME = 'inkwell-v' + (new Date().toISOString().slice(0, 10).replace(/-/g, ''));
-const OFFLINE_URL = '/offline/';
-
-// Assets to pre-cache on install (critical assets only)
-const PRECACHE_ASSETS = [
-  '/',
-  '/offline/',
-  '/manifest.json',
+// Network first. Let the browser activate a new worker after the last old tab closes.
+const CACHE_NAME = 'inkwell-v2.0.0';
+const OFFLINE = '/offline/';
+const ESSENTIALS = [
+  '/', OFFLINE, '/manifest.json', '/logo.svg', '/ui/icons.svg',
+  '/ui/layout.css', '/ui/site.css', '/ui/theme.js', '/ui/site.js', '/ui/search.js',
 ];
 
-// Install event - cache essential assets only
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(PRECACHE_ASSETS);
-    })
-  );
-  self.skipWaiting();
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ESSENTIALS)));
 });
 
-// Activate event - clean up old caches
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames
-          .filter((name) => name !== CACHE_NAME)
-          .map((name) => caches.delete(name))
-      );
-    })
-  );
-  self.clients.claim();
+self.addEventListener('activate', event => {
+  event.waitUntil(caches.keys().then(keys => Promise.all(
+    keys.filter(name => name.startsWith('inkwell-v') && name !== CACHE_NAME)
+      .map(name => caches.delete(name))
+  )));
 });
 
-// Listen for skip waiting message from main thread
-self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'SKIP_WAITING') {
-    self.skipWaiting();
-  }
-});
+self.addEventListener('fetch', event => {
+  const { request } = event;
+  const url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== self.location.origin || request.headers.has('range')) return;
 
-// Fetch event — NETWORK FIRST, fallback to cache
-// This ensures users always get fresh content after a deploy
-self.addEventListener('fetch', (event) => {
-  // Skip cross-origin requests
-  if (!event.request.url.startsWith(self.location.origin)) {
-    return;
-  }
-
-  // Skip non-GET requests
-  if (event.request.method !== 'GET') {
-    return;
-  }
-
-  // For navigation requests: try network → cache → offline page
-  if (event.request.mode === 'navigate') {
-    event.respondWith(
-      fetch(event.request)
-        .then((networkResponse) => {
-          // Cache successful response for offline use
-          if (networkResponse && networkResponse.status === 200) {
-            const clone = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(event.request, clone);
-            });
-          }
-          return networkResponse;
-        })
-        .catch(() => {
-          return caches.match(event.request).then((cached) => {
-            return cached || caches.match(OFFLINE_URL);
-          });
-        })
-    );
-    return;
-  }
-
-  // For all other requests (CSS/JS/images): try network first, then cache
-  event.respondWith(
-    fetch(event.request)
-      .then((networkResponse) => {
-        // Cache successful responses in background
-        if (networkResponse && networkResponse.status === 200) {
-          const clone = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, clone);
-          });
-        }
-        return networkResponse;
-      })
-      .catch(() => {
-        return caches.match(event.request);
-      })
-  );
+  const navigation = request.mode === 'navigate';
+  // Search strings, reader positions and filters are entirely client-side.
+  const key = navigation ? url.pathname : request;
+  const network = fetch(request);
+  const store = caches.open(CACHE_NAME);
+  event.waitUntil(network.then(async response => {
+    if (response.status !== 200 || response.redirected ||
+        response.headers.get('cache-control')?.includes('no-store')) return;
+    const copy = response.clone();
+    await (await store).put(key, copy);
+  }).catch(() => {}));
+  event.respondWith(network.catch(async () => {
+    const cache = await store;
+    const cached = await cache.match(key);
+    if (cached) return cached;
+    return (navigation && await cache.match(OFFLINE)) || Response.error();
+  }));
 });

@@ -1,0 +1,98 @@
+/* Markdown-specific formatting. The reading controls own the base font size. */
+.prose { text-spacing-trim: trim-start; line-break: auto; }
+.prose > :last-child { margin-bottom: 0; }
+.prose :is(h2,h3,h4) { scroll-margin-top: calc(var(--offset, 0px) + 18px); }
+.prose :is(h2,h3,h4):target { color: var(--link); }
+.prose :is(h2,h3,h4) .heading-anchor {
+  display: inline-block; text-decoration: none; font-weight: 400;
+  margin-left: .38em; opacity: 0; color: var(--link); transition: opacity .2s;
+}
+.heading-anchor::before { content: '#'; }
+.prose :is(h2,h3,h4):hover .heading-anchor, .prose .heading-anchor:focus-visible { opacity: 1; }
+.prose mark { padding: .05em .16em; color: var(--ink); background: color-mix(in srgb, #e9b844 29%, var(--surface)); }
+.prose :not(pre) > code { overflow-wrap: anywhere; border: 1px solid var(--rule); }
+.prose dl { margin: 1.35em 0; }
+.prose dt { font-weight: 650; color: var(--ink); }
+.prose dd { padding-inline-start: 1.2em; }
+.prose a.wikilink { text-decoration-style: dotted; }
+.wikilink-missing { color: var(--soft); text-decoration: underline dotted; text-underline-offset: .18em; }
+.prose .footnotes { font-size: .85em; color: var(--text); }
+.prose :is(.footnote-backref,[data-footnote-backref]) { margin-inline-start: .3em; text-decoration: none; }
+.prose .footnote-ref, .prose sup:has([data-footnote-ref]) { font-family: var(--ui); font-size: .7em; }
+.prose .footnotes { border-top: 1px solid var(--rule); margin-top: 1.5em; }
+.prose .footnotes .sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+.prose :is([data-footnote-ref],.footnotes li) { scroll-margin-top: calc(var(--offset, 0px) + 18px); }
+.prose .footnotes li:target { background: var(--tint); }
+.prose del { text-decoration-thickness: .08em; }
+.prose .image-missing {
+  display: block; margin: 1em auto; padding: .85em 1em; border: 1px dashed var(--rule);
+  border-radius: 8px; color: var(--soft); background: var(--tint); font: .88em/1.65 var(--ui);
+}
+.prose :is(.callout,.fold) {
+  padding: .9em 1.15em; border: 1px solid var(--rule); border-radius: 7px;
+  margin-block: 1.3em; background: var(--surface);
+}
+.prose .callout {
+  --note: var(--link);
+  border-inline-start: 3px solid var(--note);
+  background: color-mix(in srgb, var(--note) 5%, var(--surface));
+}
+.prose :is(.callout-tip,.callout-success,.callout-check) { --note: #21816f; }
+.prose :is(.callout-warning,.callout-caution,.callout-attention) { --note: #ae670d; }
+.prose :is(.callout-danger,.callout-error,.callout-failure) { --note: #c54556; }
+[data-theme=dark] .prose :is(.callout-tip,.callout-success,.callout-check) { --note: #76d6c2; }
+[data-theme=dark] .prose :is(.callout-warning,.callout-caution,.callout-attention) { --note: #eabd6c; }
+[data-theme=dark] .prose :is(.callout-danger,.callout-error,.callout-failure) { --note: #ffa6af; }
+.callout-title, .prose :is(.fold,.callout) summary { color: var(--note,var(--ink)); font: 600 .9em/1.6 var(--ui); }
+.prose summary { cursor: pointer; }
+.prose :is(.callout,.fold-body) > :last-child { margin-bottom: 0; }
+.prose .fold-body, .prose .callout > :nth-child(2) { margin-top: .55em; }
+.prose details[open] > :not(summary) { animation: arrive .26s var(--curve); }
+.prose .task-list-item { list-style: none; }
+.prose .task-list-item label { cursor: pointer; }
+.prose .task-list-item input { width: 1em; height: 1em; margin: 0 .36em 0 -1.45em; accent-color: var(--accent); vertical-align: middle; cursor: pointer; }
+.prose .task-list-item label:has(> input:checked) { color: var(--soft); }
+.prose .table-container { max-width: 100%; overflow: auto; scrollbar-width: thin; }
+.prose table { margin: 0; }
+.prose tr:hover td { background: var(--tint); }
+.prose th { white-space: nowrap; }
+.prose td, .prose th { padding: .58em .82em; }
+.prose :is(td,th)[align=center] { text-align: center; }
+.prose :is(td,th)[align=right] { text-align: right; }
+.prose .code-block {
+  min-width: 0; max-width: 100%; border: 1px solid var(--rule); border-radius: 8px;
+  margin: 1.3em 0; overflow: hidden; color: var(--text); background: var(--tint);
+}
+.code-toolbar { display: flex; gap: 6px; align-items: center; padding: 6px 9px 6px 16px; background: var(--surface); border-bottom: 1px solid var(--rule); font: 12px/1.5 var(--ui); }
+.code-toolbar > span { font-family: Consolas,monospace; font-size: 13px; margin-right: auto; color: var(--soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.code-toolbar button { color: var(--text); border-radius: 4px; padding: 5px 9px; white-space: nowrap; }
+.code-toolbar button:hover, .code-toolbar button[aria-pressed=true] { color: var(--link); background: var(--hover); }
+.code-toolbar .copy-code { min-width: 66px; color: var(--link); }
+.prose .code-block pre { margin: 0; border: none; border-radius: 0; font: .8em/1.68 Consolas,'Courier New',monospace; scrollbar-width: thin; }
+.prose .code-block.wrapped :is(pre,code) { white-space: pre-wrap; overflow-wrap: anywhere; }
+.prose .code-block :is([data-rehype-pretty-code-title],[data-rehype-pretty-code-caption]) {
+  padding: 8px 16px; color: var(--soft); background: var(--surface); font: 13px/1.5 var(--ui);
+}
+.prose .code-block pre { white-space: pre; overflow-wrap: normal; }
+.prose .code-block pre span {
+  color: var(--shiki-light, inherit);
+  font-style: var(--shiki-light-font-style, inherit);
+  font-weight: var(--shiki-light-font-weight, inherit);
+}
+[data-theme=dark] .prose .code-block pre span {
+  color: var(--shiki-dark, inherit);
+  font-style: var(--shiki-dark-font-style, inherit);
+  font-weight: var(--shiki-dark-font-weight, inherit);
+}
+.prose .code-block [data-highlighted-line] { background: var(--hover); }
+.prose .code-block [data-line-numbers] { counter-reset: line; }
+.prose .code-block [data-line-numbers] > [data-line]::before {
+  counter-increment: line; content: counter(line); display: inline-block;
+  width: 3ch; margin-inline-end: 1.2em; text-align: end; color: var(--soft); user-select: none;
+}
+@media (max-width: 640px) {
+  .prose .code-block pre { padding: 13px; font-size: .76em; }
+  .code-toolbar { padding: 5px 5px 5px 12px; gap: 3px; }
+  .code-toolbar button { padding: 6px 7px; }
+  .prose :is(.callout,.fold) { padding: .8em .9em; }
+}

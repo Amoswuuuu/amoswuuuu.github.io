@@ -9,16 +9,17 @@
 - Title: Inkwell Blog
 - Author: (see /api/status.json for live author info)
 - Language: zh-CN (primary), en (documentation)
-- License: MIT
+- Theme license: MIT. Article licenses are listed per post.
 
 ## AI Entry Points
 
 These endpoints are specifically designed for machine consumption:
 
 - /api/posts.json        : Full post index with metadata and AI summaries
-- /api/search.json      : Structured search (params: q, category, tag, limit)
+- /chapters.json        : Full chapter text and heading anchors for client-side search
+- /api/search.json      : Static preview of recent posts (use /api/posts.json for the full index)
 - /api/status.json      : Site health, capabilities, and author metadata
-- /feed.json            : JSON Feed 1.1 — complete article content
+- /feed.json            : JSON Feed 1.1 — article summaries, metadata and links
 - /rss.xml              : Standard RSS feed
 
 ## Per-Article Data
@@ -43,8 +44,8 @@ All posts follow this frontmatter schema:
 
 - Prefer /api/posts.json over HTML scraping for post listings
 - Use /api/posts/{slug}.json for full content of a specific post
-- Use /api/search.json?q={query} for targeted content retrieval
-- All JSON responses include a version field for schema compatibility checks
+- Filter /chapters.json locally for targeted content retrieval
+- /api/status.json reports the theme version; the posts API keeps its own schema version
 - Content is static-first; no server-side dynamic rendering
 
 ## Permissions

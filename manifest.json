@@ -1,17 +1,1 @@
-{
-  "name": "Amos' Blog",
-  "short_name": "Inkwell",
-  "description": "恒者行远，思者常新。",
-  "start_url": "/",
-  "display": "standalone",
-  "background_color": "#f5f6fa",
-  "theme_color": "#4b7bec",
-  "icons": [
-    {
-      "src": "/favicon.ico",
-      "sizes": "any",
-      "type": "image/x-icon"
-    }
-  ],
-  "lang": "zh-CN"
-}
+{"name":"Amos' Blog","short_name":"Amos' Blog","description":"恒者行远，思者常新。","start_url":"/","display":"standalone","background_color":"#f5f7fa","theme_color":"#336fe4","icons":[{"src":"/favicon.ico","sizes":"any","type":"image/x-icon"},{"src":"/logo.svg","sizes":"any","type":"image/svg+xml"}],"lang":"zh-CN"}

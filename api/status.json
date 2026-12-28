@@ -1,7 +1,8 @@
 {
   "status": "ok",
-  "timestamp": "2026-04-24T07:26:55.787Z",
-  "buildTimestamp": "2026-04-24T07:26:55.786Z",
+  "themeVersion": "2.0.0",
+  "timestamp": "2026-12-28T03:50:57.112Z",
+  "buildTimestamp": "2026-12-28T03:50:57.111Z",
   "site": {
     "name": "Amos' Blog",
     "url": "https://blog.amoswu.top",
@@ -32,6 +33,7 @@
     "rss": true,
     "jsonFeed": true,
     "searchApi": true,
+    "chapterSearch": true,
     "aiSummary": true,
     "math": true,
     "codeHighlight": true

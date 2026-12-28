@@ -1,0 +1,17 @@
+/* The complete list, navigation and article remain accessible without scripts. */
+.top { position: relative; }
+.actions, #scene-switch, .listing .filters, .listing .views, #pages, .collections-toolbar,
+.reader-bar, .read-tools, #percent, #focus, button.copy,
+.copy-code, [data-diagram-toggle] { display: none; }
+/* Without filters the first page is the full index. Older numbered paths retain their own slice. */
+.listing[data-page="1"] #rows > .row[hidden] { display: flex !important; }
+.sidebar { position: static; }
+.static-pages { display: flex; justify-content: space-between; margin-top: 18px; color: var(--link); }
+.prose img, [data-month] { cursor: default; }
+.prose table { display: block; overflow-x: auto; }
+[data-month] { pointer-events: none; }
+@media (max-width: 840px) {
+  .bar { gap: 16px; }
+  #nav { display: flex; overflow-x: auto; gap: 15px; }
+  #nav a { flex: none; }
+}

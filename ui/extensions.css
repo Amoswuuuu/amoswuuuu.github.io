@@ -1,0 +1,17 @@
+@import url("./deps/katex/katex.min.css");
+.prose .katex-error, .prose .diagram-error { color: var(--soft); font: .9em/1.6 var(--ui); }
+.prose .katex { font-size: 1.12em; }
+.prose .katex-display { overflow-x: auto; max-width: 100%; margin: 1em 0; padding-block: .25em; }
+.prose .katex-display > .katex { padding-inline: .1em; }
+.prose .katex { line-break: auto; overflow-wrap: normal; }
+.prose .md-diagram { text-align: center; margin: 1em auto; }
+.prose .md-diagram img, #lightbox img[src^="data:image/svg+xml"] {
+  width: 100%; height: auto; max-width: 100%; object-fit: contain; margin: 0 auto;
+  padding: 12px; background: #fff; border: 1px solid var(--rule); border-radius: 8px;
+}
+#lightbox img[src^="data:image/svg+xml"] { width: min(1024px, 94vw); max-width: 94vw; }
+.prose .diagram-source { margin-top: 7px; text-align: right; }
+.prose .diagram-source > summary { display: inline-block; color: var(--link); font: 13px/1.6 var(--ui); }
+.prose .diagram-source > summary::-webkit-details-marker { display: none; }
+.prose .md-diagram .code-block { margin-top: .6em; text-align: left; }
+.prose .md-diagram pre { text-align: left; }
