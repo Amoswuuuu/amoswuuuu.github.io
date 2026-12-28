@@ -1,5 +1,5 @@
 // Network first. Let the browser activate a new worker after the last old tab closes.
-const VERSION = '2.1.0';
+const VERSION = '2.1.1';
 const CACHE_NAME = 'inkwell-v' + VERSION;
 const OFFLINE = '/offline/';
 const ESSENTIALS = [

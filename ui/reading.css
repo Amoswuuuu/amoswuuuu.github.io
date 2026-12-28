@@ -24,6 +24,7 @@ article#reading { margin-bottom: 84px; }
 .crumb a + a { margin-left: 12px; }
 .story-head .reading-counter { display: inline-flex; flex-wrap: wrap; gap: .35em; }
 .story-head [data-counter][data-state=error] { color: var(--soft); }
+.reading-counter [data-counter-as-of] { color: var(--soft); font-size: .92em; }
 .story-head { border-bottom: 1px solid var(--rule); padding: 13px 0 22px; margin-bottom: 26px; }
 .story-head h1 { font-size: clamp(30px, 2.72vw, 41px); line-height: 1.4; font-weight: 660; text-wrap: balance; overflow-wrap: anywhere; }
 .story-head .meta { margin-top: 12px; gap: 15px; font-size: 14px; }

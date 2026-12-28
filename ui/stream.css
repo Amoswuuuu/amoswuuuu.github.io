@@ -235,6 +235,7 @@
 .site-info[data-stat-style=block] .site-info-pair { grid-template-columns: minmax(0,1fr); gap: 4px; padding: 10px 8px; background: var(--tint); border-radius: 7px; text-align: center; }
 .sidebar .site-info[data-stat-style=block] dd { text-align: center; color: var(--ink); font-weight: 600; }
 .sidebar .site-info [data-counter][data-state=error] { color: var(--soft); font-weight: 400; }
+.sidebar [data-counter-as-of]:not([hidden]) { display: block; margin-top: 8px; color: var(--soft); text-align: center; font-size: 12px; font-variant-numeric: tabular-nums; }
 .tag-expansion { margin-top: 10px; }
 .tag-expansion > summary { cursor: pointer; color: var(--link); font-size: 13px; padding-block: 6px; }
 .tag-expansion > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
