@@ -109,15 +109,18 @@ if (banner) {
   try { saved = localStorage.getItem('inkwell-scene'); } catch {}
   changeScene(saved === 'hills' ? 'hills' : 'lake');
   switcher?.addEventListener('click', () => changeScene(banner.dataset.scene === 'lake' ? 'hills' : 'lake'));
+}
 
+const headerImage = banner ?? document.querySelector('#reading > .story-cover');
+if (headerImage) {
   let requested = false;
   function updateHeader() {
     requested = false;
-    const visible = banner.getBoundingClientRect().bottom;
+    const visible = headerImage.getBoundingClientRect().bottom;
     const aboveContent = visible > masthead.offsetHeight;
     masthead.classList.toggle('solid', !aboveContent);
     masthead.classList.toggle('glass', aboveContent && scrollY > 22);
-    if (visible > 0) {
+    if (banner && visible > 0) {
       const offset = motion.matches ? 0 : Math.min(65, Math.max(scrollY, 0) * .21);
       banner.style.setProperty('--parallax', offset + 'px');
     }
@@ -131,6 +134,8 @@ if (banner) {
   addEventListener('resize', requestHeader, { passive: true });
   addEventListener('pageshow', requestHeader);
   motion.addEventListener('change', requestHeader);
+  // Cover dimensions can change after loading or when leaving focus mode.
+  new ResizeObserver(requestHeader).observe(headerImage);
   updateHeader();
 }
 

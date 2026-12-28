@@ -1,9 +1,11 @@
 // Network first. Let the browser activate a new worker after the last old tab closes.
-const CACHE_NAME = 'inkwell-v2.0.0';
+const VERSION = '2.0.0';
+const CACHE_NAME = 'inkwell-v' + VERSION;
 const OFFLINE = '/offline/';
 const ESSENTIALS = [
   '/', OFFLINE, '/manifest.json', '/logo.svg', '/ui/icons.svg',
-  '/ui/layout.css', '/ui/site.css', '/ui/theme.js', '/ui/site.js', '/ui/search.js',
+  ...['layout.css', 'site.css', 'theme.js', 'site.js'].map(file => `/ui/${file}?v=${VERSION}`),
+  '/ui/search.js',
 ];
 
 self.addEventListener('install', event => {

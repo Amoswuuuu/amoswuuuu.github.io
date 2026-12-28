@@ -1,10 +1,20 @@
 .top #progress { height: 3px; position: absolute; bottom: -1px; left: 0; width: 0; background: var(--accent); }
 article#reading { margin-bottom: 84px; }
 .story-inner { max-width: 1120px; padding-top: 26px; }
-.story-cover { display: block; width: 100%; overflow: hidden; cursor: zoom-in; background: var(--tint); }
+.story-cover { position: relative; display: block; width: 100%; overflow: hidden; cursor: zoom-in; background: var(--tint); }
+/* Shade the photo under the white links, leaving the rest of the cover at full brightness. */
+.story-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(100%, calc(var(--header) + 72px));
+  pointer-events: none;
+  background: linear-gradient(180deg, #07172bb0, #07172b94 36%, transparent);
+}
 .story-cover:focus-visible { outline-offset: -4px; }
 .story-cover img {
   width: 100%; height: auto; max-height: clamp(340px, 30vw, 480px);
+  aspect-ratio: auto 16 / 9;
   object-fit: cover; object-position: center; animation: reveal-cover .9s var(--curve);
 }
 .story-cover img[data-wide] { max-height: none; animation-name: article-in; }

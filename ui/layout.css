@@ -82,23 +82,28 @@ button:active:not(:disabled) { transform: scale(.96); }
   backdrop-filter: blur(20px) saturate(130%);
   transition: background-color .25s ease, box-shadow .25s ease, color .25s ease, backdrop-filter .25s ease;
 }
-.home .top { margin-bottom: calc(-1 * var(--header)); }
-.home .top:not(.solid) {
-  --chrome: #f0f5fc;
-  --active: #fff;
-  --hot: #ffffff20;
-  --pill: #f4f9ff14;
-  --key: #101c321c;
-  --edge-color: #ffffff2e;
-  --action: #f0f5fa;
-  color: #fff;
-  background: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-}
-.home .top.glass:not(.solid) {
-  background: linear-gradient(180deg, #091c32a8, #0d243b63);
-  backdrop-filter: blur(14px) saturate(115%);
+/* Overlay the navigation only when the page starts with a visible image. */
+:is(.home, .inside:not(.focus):has(#reading > .story-cover:not([hidden]))) > .top {
+  margin-bottom: calc(-1 * var(--header));
+  &:not(.solid) {
+    --chrome: #f0f5fc;
+    --active: #fff;
+    --hot: #ffffff20;
+    --pill: #f4f9ff14;
+    --key: #101c321c;
+    --edge-color: #ffffff2e;
+    --action: #f0f5fa;
+    color: #fff;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    & .brand img { filter: grayscale(1) brightness(3.25); }
+    & .brand span { color: #bcd7f1; }
+  }
+  &.glass:not(.solid) {
+    background: linear-gradient(180deg, #091c32a8, #0d243b63);
+    backdrop-filter: blur(14px) saturate(115%);
+  }
 }
 .bar, .brand, #nav, #nav a, .actions, .meta, .views, .stats, .section-title, .identity,
 .social-links, .social-btn, .field, .about-social, .social-link { display: flex; align-items: center; }
@@ -114,9 +119,7 @@ html:has(#reading) .reading-grid { animation: article-in .44s .06s var(--curve) 
 .brand { white-space: nowrap; font: 700 22px/1.1 var(--wen); letter-spacing: -.55px; }
 .brand img { margin: 0 4px 0 -5px; transition: filter .3s, transform .45s var(--curve); }
 .brand:hover img { transform: translateY(-2px) rotate(-9deg); }
-.home .top:not(.solid) .brand img { filter: grayscale(1) brightness(3.25); }
 .brand span { color: var(--accent); }
-.home .top:not(.solid) .brand span { color: #bcd7f1; }
 #nav { gap: clamp(19px, 2.3vw, 33px); color: var(--chrome); font-size: 14px; }
 #nav a { height: 36px; white-space: nowrap; gap: 3px; position: relative; padding-inline: 1px; }
 #nav .ico { width: 13px; height: 13px; transition: transform .28s var(--curve); }
