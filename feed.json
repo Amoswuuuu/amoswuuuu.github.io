@@ -15,8 +15,39 @@
   "favicon": "https://blog.amoswu.top/logo.svg",
   "icon": "https://blog.amoswu.top/logo.svg",
   "ttl": 60,
-  "date_modified": "2026-02-04T00:00:00.000Z",
+  "date_modified": "2026-12-31T15:59:00.000Z",
   "items": [
+    {
+      "id": "https://blog.amoswu.top/posts/decade2026/",
+      "url": "https://blog.amoswu.top/posts/decade2026/",
+      "title": "十年，在流动的世界里重塑锚点",
+      "content_text": "2016—2026 十年之约，以苏轼五句诗词串起工具造物、阅读自省、十年老友、城市烟火与从轻再出发的年度长卷。",
+      "summary": "2016—2026 十年之约，以苏轼五句诗词串起工具造物、阅读自省、十年老友、城市烟火与从轻再出发的年度长卷。",
+      "date_published": "2026-12-31T15:59:00.000Z",
+      "date_modified": "2026-12-31T15:59:00.000Z",
+      "author": {
+        "name": "Amos",
+        "url": "https://blog.amoswu.top",
+        "avatar": "https://p.amoswu.top/blog/avatar.jpg"
+      },
+      "categories": [
+        "年度总结"
+      ],
+      "tags": [
+        "y2026",
+        "y2027",
+        "十年之约",
+        "原创"
+      ],
+      "image": "/media/decade2026/00-cover.webp",
+      "language": "zh-CN",
+      "custom_summary": [
+        "跨越 2016—2026 整整十年，回顾从手搓脚本到私人底座再到 AI 时代个人中台与 Inkwell 2.1.1 的工具演进。",
+        "从输入数字转向跨材料互证、RLHF 信息筛选、算力转接头隐喻及对判断力外包的清醒自省。",
+        "专章致敬十年老友，在 AI 秒回顺从的时代重新珍视真实相处中的摩擦与托底。",
+        "以五句东坡诗词收束城市迁徙与日常烟火，卸下包袱、保护稀缺注意力，从轻迎向 2027。"
+      ]
+    },
     {
       "id": "https://blog.amoswu.top/posts/b24a/",
       "url": "https://blog.amoswu.top/posts/b24a/",

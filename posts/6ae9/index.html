@@ -1,8 +1,8 @@
-<!DOCTYPE html><html lang="zh-CN" data-theme="light"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="generator" content="Inkwell 2.1.1 / Astro v6.1.1"><title>10年Qt开发经验总结 — Amos&#39; Blog</title><meta name="description" content="编译错误应从首个开始排查，后续错误常由其引发；善用 QTimer::singleShot 和 QFormLayout 简化开发，统一 QSS 管理样式提升维护性，避免滥用 tr 包含中文，推荐 QStringLiteral 提升性能。"><meta name="robots" content="index,follow"><link rel="canonical" href="https://blog.amoswu.top/posts/6ae9/"><meta property="og:type" content="article"><meta property="og:title" content="10年Qt开发经验总结 — Amos' Blog"><meta property="og:description" content="编译错误应从首个开始排查，后续错误常由其引发；善用 QTimer::singleShot 和 QFormLayout 简化开发，统一 QSS 管理样式提升维护性，避免滥用 tr 包含中文，推荐 QStringLiteral 提升性能。"><meta property="og:image" content="https://blog.amoswu.top/media/sizes/cover-6ae9-post-qt-86c3be50f6-1200.webp"><meta property="og:url" content="https://blog.amoswu.top/posts/6ae9/"><meta property="og:site_name" content="Amos' Blog"><link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=2.1.1"><link rel="icon" type="image/svg+xml" href="/logo.svg?v=2.1.1"><link rel="apple-touch-icon" sizes="512x512" href="/logo.png?v=2.1.1"><link rel="manifest" href="/manifest.json?v=2.1.1"><meta name="theme-color" content="#336fe4"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Amos' Blog"><meta name="ai-content" content="read-friendly"><link rel="alternate" type="application/json" title="JSON Feed" href="/feed.json"><link rel="alternate" type="application/rss+xml" title="RSS Feed" href="/rss.xml"><script src="/ui/theme.js?v=2.1.1"></script><link rel="preload" href="/ui/fonts/header.woff2" as="font" type="font/woff2" crossorigin="anonymous"><link rel="stylesheet" href="/ui/fonts/reader.css"><link rel="stylesheet" href="/ui/layout.css?v=2.1.1"><link rel="stylesheet" href="/ui/site.css?v=2.1.1"><link rel="stylesheet" href="/ui/reading.css?v=2.1.1"><link rel="stylesheet" href="/ui/markdown.css?v=2.1.1"><link rel="stylesheet" href="/ui/extensions.css?v=2.1.1"><noscript><link rel="stylesheet" href="/ui/static.css?v=2.1.1"></noscript> <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"10年Qt开发经验总结","description":"编译错误应从首个开始排查，后续错误常由其引发；善用 QTimer::singleShot 和 QFormLayout 简化开发，统一 QSS 管理样式提升维护性，避免滥用 tr 包含中文，推荐 QStringLiteral 提升性能。","image":"https://blog.amoswu.top/media/cover-6ae9-post-qt-86c3be50f6.png","datePublished":"2020-09-08T16:00:00.000Z","dateModified":"2020-09-08T16:00:00.000Z","author":{"@type":"Person","name":"Amos","url":"https://blog.amoswu.top","image":"https://p.amoswu.top/blog/avatar.jpg"},"publisher":{"@type":"Organization","name":"Amos' Blog","url":"https://blog.amoswu.top","logo":{"@type":"ImageObject","url":"https://blog.amoswu.top/logo.svg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.amoswu.top/posts/6ae9/"},"keywords":"y2020, 转载, Qt, C++, 笔记","articleSection":"知识整理","timeRequired":"PT79M","abstract":"编译错误应从首个开始排查，后续错误常由其引发，逐个解决更高效。 | 善用 QTimer::singleShot 和 QFormLayout 可简化逻辑与界面开发。 | 统一使用 QSS 文件管理样式表，提升可维护性并减少内存占用。 | 避免滥用 tr 包含中文，若无翻译需求应禁用，推荐使用 QStringLiteral 提升性能。","license":"https://creativecommons.org/licenses/by-sa/4.0/","url":"https://blog.amoswu.top/posts/6ae9/"}</script> <meta property="article:published_time" content="2020-09-08T16:00:00.000Z"> <meta property="article:modified_time" content="2020-09-08T16:00:00.000Z"> <meta property="article:author" content="Amos"> <meta property="article:section" content="知识整理"><meta property="article:tag" content="y2020"><meta property="article:tag" content="转载"><meta property="article:tag" content="Qt"><meta property="article:tag" content="C++"><meta property="article:tag" content="笔记"><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&#34;token&#34;:&#34;94e5c630fc3c4484a36ba714326d9ec9&#34;}"></script><script defer src="/ui/counters.js?v=2.1.1" data-counter-host="blog.amoswu.top"></script><style>.giscus-wrap[data-astro-cid-qdzwzgpn]{min-width:0;min-height:120px}
-</style></head> <body class="inside"> <a class="skip" href="#main">跳到正文</a> <header class="top"> <div class="wrap bar"> <a class="brand" href="/"><img src="/logo.svg" width="28" height="28" alt="">Amos&#39; Blog<span>.</span></a> <nav id="nav" aria-label="主导航"> <a href="/">首页</a><a href="/archives/">归档</a><a href="/categories/">分类</a><a href="/tags/">标签</a><a href="/friends/">友链</a><a href="/about/">关于</a> <a class="travel" href="https://www.travellings.cn/go" target="_blank" rel="noopener noreferrer">开往 <svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#out"></use></svg></a> </nav> <div class="actions"> <button id="search-btn" type="button" aria-label="搜索文章" aria-haspopup="dialog" aria-controls="find"> <svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#search"></use></svg><span>搜索</span><kbd>Ctrl K</kbd> </button> <div class="theme-wrap"> <button type="button" class="icon-btn" id="theme" aria-label="主题设置" title="主题设置"> <svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#auto"></use></svg> </button> <div id="palette" hidden> <button type="button" data-mode="auto"><svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#auto"></use></svg>跟随系统</button><button type="button" data-mode="light"><svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#sun"></use></svg>浅色</button><button type="button" data-mode="dark"><svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#moon"></use></svg>深色</button> </div> </div> <button type="button" class="icon-btn" id="menu" aria-label="打开导航" title="导航菜单"><svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#menu"></use></svg></button> </div> </div> <div id="progress"></div> </header> <main id="main">    <article id="reading" data-slug="6ae9" data-title="10年Qt开发经验总结" data-pagefind-body> <a class="story-cover" href="/media/cover-6ae9-post-qt-86c3be50f6.png" aria-label="查看封面原图"> <img src="/media/sizes/cover-6ae9-post-qt-86c3be50f6-1200.webp" srcset="/media/sizes/cover-6ae9-post-qt-86c3be50f6-360.webp 360w, /media/sizes/cover-6ae9-post-qt-86c3be50f6-660.webp 660w, /media/sizes/cover-6ae9-post-qt-86c3be50f6-1200.webp 1200w, /media/sizes/cover-6ae9-post-qt-86c3be50f6-1680.webp 1680w" sizes="100vw" width="1720" height="900" alt="10年Qt开发经验总结封面" loading="eager" fetchpriority="high"> </a> <div class="wrap story-inner"> <nav class="crumb" data-pagefind-ignore="all" aria-label="面包屑"> <a href="/">首页</a> <span aria-hidden="true"> / </span> <a href="/categories/%E7%9F%A5%E8%AF%86%E6%95%B4%E7%90%86/">知识整理</a> </nav> <header class="story-head"> <h1 data-pagefind-meta="title">10年Qt开发经验总结</h1> <div class="meta" data-pagefind-ignore="all"> <time datetime="2020-09-09">2020-09-09</time> <span>约 79 分钟</span> <span class="reading-counter">
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="generator" content="Inkwell 2.1.1 / Astro v6.4.8"><title>10年Qt开发经验总结 — Amos&#39; Blog</title><meta name="description" content="编译错误应从首个开始排查，后续错误常由其引发；善用 QTimer::singleShot 和 QFormLayout 简化开发，统一 QSS 管理样式提升维护性，避免滥用 tr 包含中文，推荐 QStringLiteral 提升性能。"><meta name="robots" content="index,follow"><link rel="canonical" href="https://blog.amoswu.top/posts/6ae9/"><meta property="og:type" content="article"><meta property="og:title" content="10年Qt开发经验总结 — Amos' Blog"><meta property="og:description" content="编译错误应从首个开始排查，后续错误常由其引发；善用 QTimer::singleShot 和 QFormLayout 简化开发，统一 QSS 管理样式提升维护性，避免滥用 tr 包含中文，推荐 QStringLiteral 提升性能。"><meta property="og:image" content="https://blog.amoswu.top/media/sizes/cover-6ae9-post-qt-86c3be50f6-1200.webp"><meta property="og:url" content="https://blog.amoswu.top/posts/6ae9/"><meta property="og:site_name" content="Amos' Blog"><link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=2.1.1"><link rel="icon" type="image/svg+xml" href="/logo.svg?v=2.1.1"><link rel="apple-touch-icon" sizes="512x512" href="/logo.png?v=2.1.1"><link rel="manifest" href="/manifest.json?v=2.1.1"><meta name="theme-color" content="#336fe4"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Amos' Blog"><meta name="ai-content" content="read-friendly"><link rel="alternate" type="application/json" title="JSON Feed" href="/feed.json"><link rel="alternate" type="application/rss+xml" title="RSS Feed" href="/rss.xml"><script src="/ui/theme.js?v=2.1.1"></script><link rel="stylesheet" href="/fonts/lxgwwenkaiscreen.css"><link rel="stylesheet" href="/ui/layout.css?v=2.1.1"><link rel="stylesheet" href="/ui/site.css?v=2.1.1"><link rel="stylesheet" href="/ui/reading.css?v=2.1.1"><link rel="stylesheet" href="/ui/markdown.css?v=2.1.1"><link rel="stylesheet" href="/ui/extensions.css?v=2.1.1"><noscript><link rel="stylesheet" href="/ui/static.css?v=2.1.1"></noscript> <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"10年Qt开发经验总结","description":"编译错误应从首个开始排查，后续错误常由其引发；善用 QTimer::singleShot 和 QFormLayout 简化开发，统一 QSS 管理样式提升维护性，避免滥用 tr 包含中文，推荐 QStringLiteral 提升性能。","image":"https://blog.amoswu.top/media/sizes/cover-6ae9-post-qt-86c3be50f6-1200.webp","datePublished":"2020-09-08T16:00:00.000Z","dateModified":"2020-09-08T16:00:00.000Z","author":{"@type":"Person","name":"Amos","url":"https://blog.amoswu.top","image":"https://p.amoswu.top/blog/avatar.jpg"},"publisher":{"@type":"Organization","name":"Amos' Blog","url":"https://blog.amoswu.top","logo":{"@type":"ImageObject","url":"https://blog.amoswu.top/logo.svg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.amoswu.top/posts/6ae9/"},"keywords":"y2020, 转载, Qt, C++, 笔记","articleSection":"知识整理","timeRequired":"PT79M","abstract":"编译错误应从首个开始排查，后续错误常由其引发，逐个解决更高效。 | 善用 QTimer::singleShot 和 QFormLayout 可简化逻辑与界面开发。 | 统一使用 QSS 文件管理样式表，提升可维护性并减少内存占用。 | 避免滥用 tr 包含中文，若无翻译需求应禁用，推荐使用 QStringLiteral 提升性能。","license":"https://creativecommons.org/licenses/by-sa/4.0/","url":"https://blog.amoswu.top/posts/6ae9/"}</script> <meta property="article:published_time" content="2020-09-08T16:00:00.000Z"> <meta property="article:modified_time" content="2020-09-08T16:00:00.000Z"> <meta property="article:author" content="Amos"> <meta property="article:section" content="知识整理"><meta property="article:tag" content="y2020"><meta property="article:tag" content="转载"><meta property="article:tag" content="Qt"><meta property="article:tag" content="C++"><meta property="article:tag" content="笔记"><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;94e5c630fc3c4484a36ba714326d9ec9&quot;}"></script><script defer src="/ui/counters.js?v=2.1.1" data-counter-host="blog.amoswu.top"></script><style>.giscus-wrap[data-astro-cid-qdzwzgpn]{min-width:0;min-height:120px}
+</style></head> <body class="inside"> <a class="skip" href="#main">跳到正文</a> <header class="top"> <div class="wrap bar"> <a class="brand" href="/"><img src="/logo.svg" width="28" height="28" alt="">Amos&#39; Blog<span>.</span></a> <nav id="nav" aria-label="主导航"> <a href="/">首页</a><a href="/archives/">归档</a><a href="/categories/">分类</a><a href="/tags/">标签</a><a href="/friends/">友链</a><a href="/about/">关于</a> <a class="travel" href="https://www.travellings.cn/go" target="_blank" rel="noopener noreferrer">开往 <svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#out"></use></svg></a> </nav> <div class="actions"> <button id="search-btn" type="button" aria-label="搜索文章" aria-haspopup="dialog" aria-controls="find"> <svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#search"></use></svg><span>搜索</span><kbd>Ctrl K</kbd> </button> <div class="theme-wrap"> <button type="button" class="icon-btn" id="theme" aria-label="主题设置" title="主题设置"> <svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#auto"></use></svg> </button> <div id="palette" hidden> <button type="button" data-mode="auto"><svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#auto"></use></svg>跟随系统</button><button type="button" data-mode="light"><svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#sun"></use></svg>浅色</button><button type="button" data-mode="dark"><svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#moon"></use></svg>深色</button> </div> </div> <button type="button" class="icon-btn" id="menu" aria-label="打开导航" title="导航菜单"><svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#menu"></use></svg></button> </div> </div> <div id="progress"></div> </header> <main id="main">    <article id="reading" data-slug="6ae9" data-title="10年Qt开发经验总结" data-pagefind-body> <a class="story-cover" href="/media/sizes/cover-6ae9-post-qt-86c3be50f6-1200.webp" aria-label="查看封面原图"> <img src="/media/sizes/cover-6ae9-post-qt-86c3be50f6-1200.webp" srcset="/media/sizes/cover-6ae9-post-qt-86c3be50f6-360.webp 360w, /media/sizes/cover-6ae9-post-qt-86c3be50f6-660.webp 660w, /media/sizes/cover-6ae9-post-qt-86c3be50f6-1200.webp 1200w, /media/sizes/cover-6ae9-post-qt-86c3be50f6-1680.webp 1680w, /media/sizes/cover-6ae9-post-qt-86c3be50f6-1200.webp 1200w" sizes="100vw" width="1200" height="628" alt="10年Qt开发经验总结封面" loading="eager" fetchpriority="high"> </a> <div class="wrap story-inner"> <nav class="crumb" data-pagefind-ignore="all" aria-label="面包屑"> <a href="/">首页</a> <span aria-hidden="true"> / </span> <a href="/categories/%E7%9F%A5%E8%AF%86%E6%95%B4%E7%90%86/">知识整理</a> </nav> <header class="story-head"> <h1 data-pagefind-meta="title">10年Qt开发经验总结</h1> <div class="meta" data-pagefind-ignore="all"> <time datetime="2020-09-09">2020-09-09</time> <span>约 79 分钟</span> <span class="reading-counter">
 阅读 <span data-counter="page_pv" data-unit="次" data-state="idle" aria-describedby="counter-as-of" role="status">—</span> <time id="counter-as-of" data-counter-as-of data-zone="Asia/Shanghai" hidden></time> </span> <button type="button" id="focus" aria-pressed="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#book"></use></svg>阅读模式</button> </div> </header> <div class="reading-grid"> <div class="story"> <details class="abstract" open> <summary data-pagefind-ignore="all">
 AI 摘要
-<small title="AI Abstract">4 个要点 · AI Abstract</small> <svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#down"></use></svg> </summary> <ul><li>编译错误应从首个开始排查，后续错误常由其引发，逐个解决更高效。</li><li>善用 QTimer::singleShot 和 QFormLayout 可简化逻辑与界面开发。</li><li>统一使用 QSS 文件管理样式表，提升可维护性并减少内存占用。</li><li>避免滥用 tr 包含中文，若无翻译需求应禁用，推荐使用 QStringLiteral 提升性能。</li></ul> </details> <div class="prose"> <p>这段时间，学习量陡升。遇到的问题也是五花八门，越来越多，有的在搜索引擎可以找到答案，有的则需要痛苦地耗费很长时间才能寻到一丝解决方法，还有的直接就找不到答案。这也让我更加坚定地要将自己所学所遇的知识、问题，所踩过的坑都要记录下来，利己也利他。
+<small>4 个要点</small> <svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#down"></use></svg> </summary> <ul><li>编译错误应从首个开始排查，后续错误常由其引发，逐个解决更高效。</li><li>善用 QTimer::singleShot 和 QFormLayout 可简化逻辑与界面开发。</li><li>统一使用 QSS 文件管理样式表，提升可维护性并减少内存占用。</li><li>避免滥用 tr 包含中文，若无翻译需求应禁用，推荐使用 QStringLiteral 提升性能。</li></ul> </details> <div class="prose"> <p>这段时间，学习量陡升。遇到的问题也是五花八门，越来越多，有的在搜索引擎可以找到答案，有的则需要痛苦地耗费很长时间才能寻到一丝解决方法，还有的直接就找不到答案。这也让我更加坚定地要将自己所学所遇的知识、问题，所踩过的坑都要记录下来，利己也利他。
 废话不多说了，今天要带来的是一篇万字长文，是一位有着10多年 Qt 开发经验的大佬在他的博客、Github、Gitee上分享过的一篇经验贴。
 我用了一天的时间将其中的经验重新排版、整理，对自己遇到过的坑也进行了相应的更新，形成此篇。后续我也会将遇到的新问题、新坑一并更新到这里。这个既是经验贴，也是避坑指南，愿读到此篇的你，Qt 编程道路一路平坦~</p>
 <figure data-rehype-pretty-code-figure="" class="code-block" data-language="markdown"><div class="code-toolbar" hidden data-pagefind-ignore=""><span>markdown</span><button class="wrap-code" type="button" aria-pressed="false">自动换行</button><button class="copy-code" type="button" aria-live="polite">复制代码</button></div><pre tabindex="0" data-language="markdown" data-theme="github-light catppuccin-mocha"><code data-language="markdown" data-theme="github-light catppuccin-mocha"><span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">最近一次更新时间：2020-09-09 18:00</span></span></code></pre></figure>
@@ -259,40 +259,40 @@ AI 摘要
 <li>如果用户需要兼容32位的系统则建议选择32位的 Qt ，这样即可在32位也可以在64位系统运行</li>
 <li>诸葛大佬补充：x86 / x64 都是编译环境和运行环境相同，没有或。带下划线的就是交叉编译，前面是编译环境，后面是运行环境。</li>
 </ul>
-<div class="table-container" tabindex="0" role="region" aria-label="数据表格">
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>名称</th><th>说明</th></tr></thead><tbody><tr><td>x86</td><td>32/64位系统上编译在32/64位系统上运行</td></tr><tr><td>x86_amd64</td><td>32/64位系统上编译在64位系统上运行</td></tr><tr><td>x86_arm</td><td>32/64位系统上编译在arm系统上运行</td></tr><tr><td>amd64</td><td>64位系统上编译在64位系统上运行</td></tr><tr><td>amd64_x86</td><td>64位系统上编译在32/64位系统上运行</td></tr><tr><td>amd64_arm</td><td>64位系统上编译在arm系统上运行</td></tr></tbody></table></div>
+<div class="table-container" tabindex="0" role="region" aria-label="数据表格"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>x86</td>
+<td>32/64位系统上编译在32/64位系统上运行</td>
+</tr>
+<tr>
+<td>x86_amd64</td>
+<td>32/64位系统上编译在64位系统上运行</td>
+</tr>
+<tr>
+<td>x86_arm</td>
+<td>32/64位系统上编译在arm系统上运行</td>
+</tr>
+<tr>
+<td>amd64</td>
+<td>64位系统上编译在64位系统上运行</td>
+</tr>
+<tr>
+<td>amd64_x86</td>
+<td>64位系统上编译在32/64位系统上运行</td>
+</tr>
+<tr>
+<td>amd64_arm</td>
+<td>64位系统上编译在arm系统上运行</td>
+</tr>
+</tbody>
+</table></div>
 <ol start="68">
 <li>
 <p>Qt默认不支持大资源文件，比如添加了字体文件，需要 pro 文件开启 <code>CONFIG += resources_big</code> 。</p>
@@ -324,9 +324,9 @@ AI 摘要
 <figure data-rehype-pretty-code-figure="" class="code-block" data-language="c++"><div class="code-toolbar" hidden data-pagefind-ignore=""><span>c++</span><button class="wrap-code" type="button" aria-pressed="false">自动换行</button><button class="copy-code" type="button" aria-live="polite">复制代码</button></div><pre tabindex="0" data-language="c++" data-theme="github-light catppuccin-mocha"><code data-language="c++" data-theme="github-light catppuccin-mocha" data-line-numbers=""><span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#CBA6F7">const</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> QMetaObject </span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">*</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">metaobject </span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">=</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> object</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">-></span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">metaObject</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">();</span></span>
 <span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#CBA6F7">int</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> count </span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">=</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> metaobject</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">-></span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">propertyCount</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">();</span></span>
 <span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#CBA6F7">for</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#CBA6F7">int</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> i </span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#FAB387"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">;</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> i </span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">&#x3C;</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> count</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">;</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5"> ++</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">i</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">)</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2"> {</span></span>
-<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">    QMetaProperty metaproperty </span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">=</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> metaobject</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">-></span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">property</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">(</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">i</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">);</span></span>
-<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#CBA6F7">    const</span><span style="--shiki-light:#D73A49;--shiki-dark:#CBA6F7"> char</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5"> *</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">name </span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">=</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> metaproperty</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">.</span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">name</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">();</span></span>
-<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">    QVariant value </span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">=</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> object</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">-></span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">property</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">(</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">name</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">    QMetaProperty</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> metaproperty </span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">=</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> metaobject</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">-></span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">property</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">(</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">i</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#CBA6F7">    const</span><span style="--shiki-light:#D73A49;--shiki-dark:#CBA6F7"> char</span><span style="--shiki-light:#D73A49;--shiki-dark:#CBA6F7"> *</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">name </span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">=</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> metaproperty</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">.</span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">name</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">();</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">    QVariant</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> value </span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">=</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> object</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">-></span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">property</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">(</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">name</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">);</span></span>
 <span data-line=""><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    qDebug</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">()</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5"> &#x3C;&#x3C;</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> name </span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">&#x3C;&#x3C;</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> value</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">;</span></span>
 <span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">}</span></span></code></pre></figure>
 <ol start="74">
@@ -387,10 +387,10 @@ AI 摘要
 <li>可以执行位置设置背景图片。</li>
 </ol>
 <figure data-rehype-pretty-code-figure="" class="code-block" data-language="c++"><div class="code-toolbar" hidden data-pagefind-ignore=""><span>c++</span><button class="wrap-code" type="button" aria-pressed="false">自动换行</button><button class="copy-code" type="button" aria-live="polite">复制代码</button></div><pre tabindex="0" data-language="c++" data-theme="github-light catppuccin-mocha"><code data-language="c++" data-theme="github-light catppuccin-mocha" data-line-numbers=""><span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">QMainWindow </span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">></span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> .QWidget </span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">{</span></span>
-<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">    background</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">-</span><span style="--shiki-light:#6F42C1;--shiki-dark:#CDD6F4">color</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">:</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> gainsboro</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">;</span></span>
-<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">    background</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">-</span><span style="--shiki-light:#6F42C1;--shiki-dark:#CDD6F4">image</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">:</span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic"> url</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">(</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">:</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">/</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">images</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">/</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">pagefold</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">.</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">png</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">);</span></span>
-<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">    background</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">-</span><span style="--shiki-light:#6F42C1;--shiki-dark:#CDD6F4">position</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">:</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> top right</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">;</span></span>
-<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">    background</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">-</span><span style="--shiki-light:#6F42C1;--shiki-dark:#CDD6F4">repeat</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">:</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> no</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">-</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">repeat</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">    background</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">-</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">color: gainsboro</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">    background</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">-</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">image: </span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">url</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">(</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">:</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">/</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">images</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">/</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">pagefold</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">.</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">png</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">    background</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">-</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">position: top right</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">    background</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">-</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">repeat: no</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">-</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">repeat</span></span>
 <span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">}</span></span></code></pre></figure>
 <ol start="81">
 <li>判断编译器类型、编译器版本、操作系统。</li>
@@ -539,9 +539,9 @@ AI 摘要
 </ul>
 <figure data-rehype-pretty-code-figure="" class="code-block" data-language="c++"><div class="code-toolbar" hidden data-pagefind-ignore=""><span>c++</span><button class="wrap-code" type="button" aria-pressed="false">自动换行</button><button class="copy-code" type="button" aria-live="polite">复制代码</button></div><pre tabindex="0" data-language="c++" data-theme="github-light catppuccin-mocha"><code data-language="c++" data-theme="github-light catppuccin-mocha" data-line-numbers=""><span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#CBA6F7">void</span><span style="--shiki-light:#6F42C1;--shiki-dark:#F9E2AF"> Widget</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">::</span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">paintEvent</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">(</span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">QPaintEvent</span><span style="--shiki-light:#D73A49;--shiki-dark:#CBA6F7"> *</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">)</span></span>
 <span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">{</span></span>
-<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">    QStyleOption option</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">    QStyleOption</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> option</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">;</span></span>
 <span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">    option</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">.</span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">initFrom</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#F38BA8">this</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">);</span></span>
-<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">    QPainter </span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">painter</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#F38BA8">this</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">    QPainter</span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic"> painter</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#F38BA8">this</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">);</span></span>
 <span data-line=""><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    style</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">()-></span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">drawPrimitive</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#F9E2AF">QStyle</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">::</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">PE_Widget</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">,</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5"> &#x26;</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">option</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">,</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5"> &#x26;</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">painter</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">,</span><span style="--shiki-light:#005CC5;--shiki-dark:#F38BA8"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">);</span></span>
 <span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">}</span></span></code></pre></figure>
 <ol start="93">
@@ -619,9 +619,9 @@ AI 摘要
 <li><code>QVariant</code> 类型异常的强大，可以说是万能的类型，在进行配置文件的存储的时候，经常会用到 QVariant 的转换，QVariant 默认自带了 toString 、toFloat 等各种转换，但是还是不够，比如有时候需要从QVariant转到QColor，而却没有提供toColor的函数，这个时候就要用到万能办法。</li>
 </ol>
 <figure data-rehype-pretty-code-figure="" class="code-block" data-language="c++"><div class="code-toolbar" hidden data-pagefind-ignore=""><span>c++</span><button class="wrap-code" type="button" aria-pressed="false">自动换行</button><button class="copy-code" type="button" aria-live="polite">复制代码</button></div><pre tabindex="0" data-language="c++" data-theme="github-light catppuccin-mocha"><code data-language="c++" data-theme="github-light catppuccin-mocha" data-line-numbers=""><span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#CBA6F7">if</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2"> (</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">variant</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">.</span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">typeName</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">()</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5"> ==</span><span style="--shiki-light:#032F62;--shiki-dark:#A6E3A1"> "QColor"</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">)</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2"> {</span></span>
-<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">    QColor color </span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">=</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> variant</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">.</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">value</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">&#x3C;</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">QColor</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">></span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">();</span></span>
-<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">    QFont font </span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">=</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> variant</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">.</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">value</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">&#x3C;</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">QFont</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">></span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">();</span></span>
-<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">    QString nodeValue </span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">=</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> color</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">.</span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">name</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#F9E2AF">QColor</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">::</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">HexArgb</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">    QColor</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> color </span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">=</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> variant</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">.</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">value</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">&#x3C;</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">QColor</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">></span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">();</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">    QFont</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> font </span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">=</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> variant</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">.</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">value</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">&#x3C;</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">QFont</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">></span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">();</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">    QString</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> nodeValue </span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">=</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> color</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">.</span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">name</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#F9E2AF">QColor</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">::</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">HexArgb</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">);</span></span>
 <span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">}</span></span></code></pre></figure>
 <ol start="102">
 <li>Qt源码中内置了一些未公开的不能直接使用的黑科技，都藏在对应模块的<code>private</code>中，比如 gui-private widgets-private 等，比如 zip 文件解压类 QZipReader 、压缩类 QZipWrite r就在 gui-private 模块中，需要在 pro 中引入<code>QT += gui-private</code>才能使用。</li>
@@ -686,13 +686,13 @@ AI 摘要
 <span data-line=""><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#9399B2;--shiki-dark-font-style:italic">    //QTextStream方法读取速度至少快30%</span></span>
 <span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#F9E2AF">#if</span><span style="--shiki-light:#005CC5;--shiki-dark:#FAB387"> 0</span></span>
 <span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#CBA6F7">    while</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">!</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">file</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">.</span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">atEnd</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">())</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2"> {</span></span>
-<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">        QString line </span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">=</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> file</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">.</span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">readLine</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">();</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">        QString</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> line </span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">=</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> file</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">.</span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">readLine</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">();</span></span>
 <span data-line=""><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">        appendName</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">(</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">line</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">);</span></span>
 <span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">    }</span></span>
 <span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#F9E2AF">#else</span></span>
-<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">    QTextStream </span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">in</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">&#x26;</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">file</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">    QTextStream</span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic"> in</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">&#x26;</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">file</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">);</span></span>
 <span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#CBA6F7">    while</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">!</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">in</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">.</span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">atEnd</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">())</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2"> {</span></span>
-<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">        QString line </span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">=</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> in</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">.</span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">readLine</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">();</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">        QString</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> line </span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">=</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> in</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">.</span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">readLine</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">();</span></span>
 <span data-line=""><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">        appendName</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">(</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">line</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">);</span></span>
 <span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">    }</span></span>
 <span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#F9E2AF">#endif</span></span>
@@ -704,18 +704,18 @@ AI 摘要
 <figure data-rehype-pretty-code-figure="" class="code-block" data-language="c++"><div class="code-toolbar" hidden data-pagefind-ignore=""><span>c++</span><button class="wrap-code" type="button" aria-pressed="false">自动换行</button><button class="copy-code" type="button" aria-live="polite">复制代码</button></div><pre tabindex="0" data-language="c++" data-theme="github-light catppuccin-mocha"><code data-language="c++" data-theme="github-light catppuccin-mocha" data-line-numbers=""><span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#CBA6F7">void</span><span style="--shiki-light:#6F42C1;--shiki-dark:#F9E2AF"> frmMain</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">::</span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">initStyle</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">()</span></span>
 <span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">{</span></span>
 <span data-line=""><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#9399B2;--shiki-dark-font-style:italic">    //加载样式表</span></span>
-<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">    QString qss</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">    QString</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> qss</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">;</span></span>
 <span data-line=""><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#9399B2;--shiki-dark-font-style:italic">    //QFile file(":/qss/psblack.css");</span></span>
 <span data-line=""><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#9399B2;--shiki-dark-font-style:italic">    //QFile file(":/qss/flatwhite.css");</span></span>
-<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">    QFile </span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">file</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">(</span><span style="--shiki-light:#032F62;--shiki-dark:#A6E3A1">":/qss/lightblue.css"</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">    QFile</span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic"> file</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">(</span><span style="--shiki-light:#032F62;--shiki-dark:#A6E3A1">":/qss/lightblue.css"</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">);</span></span>
 <span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#CBA6F7">    if</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2"> (</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">file</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">.</span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">open</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#F9E2AF">QFile</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">::</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">ReadOnly</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">))</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2"> {</span></span>
 <span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#F9E2AF">#if</span><span style="--shiki-light:#005CC5;--shiki-dark:#FAB387"> 1</span></span>
 <span data-line=""><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#9399B2;--shiki-dark-font-style:italic">        //用QTextStream读取样式文件不用区分文件编码 带bom也行</span></span>
-<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">        QStringList list</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">;</span></span>
-<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">        QTextStream </span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">in</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">&#x26;</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">file</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">        QStringList</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> list</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">        QTextStream</span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic"> in</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">&#x26;</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">file</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">);</span></span>
 <span data-line=""><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#9399B2;--shiki-dark-font-style:italic">        //in.setCodec("utf-8");</span></span>
 <span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#CBA6F7">        while</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">!</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">in</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">.</span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">atEnd</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">())</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2"> {</span></span>
-<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">            QString line</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">            QString</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> line</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">;</span></span>
 <span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">            in </span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">>></span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> line</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">;</span></span>
 <span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">            list </span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">&#x3C;&#x3C;</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> line</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">;</span></span>
 <span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">        }</span></span>
@@ -725,7 +725,7 @@ AI 摘要
 <span data-line=""><span style="--shiki-light:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#9399B2;--shiki-dark-font-style:italic">        //用readAll读取默认支持的是ANSI格式,如果不小心用creator打开编辑过了很可能打不开</span></span>
 <span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">        qss </span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">=</span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic"> QLatin1String</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">(</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">file</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">.</span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">readAll</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">());</span></span>
 <span data-line=""><span style="--shiki-light:#D73A49;--shiki-dark:#F9E2AF">#endif</span></span>
-<span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">        QString paletteColor </span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">=</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> qss</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">.</span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">mid</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#FAB387">20</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">,</span><span style="--shiki-light:#005CC5;--shiki-dark:#FAB387"> 7</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span data-line=""><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">        QString</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> paletteColor </span><span style="--shiki-light:#D73A49;--shiki-dark:#94E2D5">=</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4"> qss</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">.</span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">mid</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#FAB387">20</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">,</span><span style="--shiki-light:#005CC5;--shiki-dark:#FAB387"> 7</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">);</span></span>
 <span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">        qApp</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">-></span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">setPalette</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">(</span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">QPalette</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">(</span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">QColor</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">(</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">paletteColor</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">)));</span></span>
 <span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">        qApp</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">-></span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">setStyleSheet</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">(</span><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">qss</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">);</span></span>
 <span data-line=""><span style="--shiki-light:#24292E;--shiki-dark:#CDD6F4">        file</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">.</span><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">close</span><span style="--shiki-light:#24292E;--shiki-dark:#9399B2">();</span></span>
@@ -852,146 +852,146 @@ AI 摘要
 </li>
 </ol>
 <h3 id="三学习资源推荐">三、学习资源推荐</h3>
-<div class="table-container" tabindex="0" role="region" aria-label="数据表格">
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>名称</th><th>网址</th></tr></thead><tbody><tr><td>QtWidget开源demo集合</td><td><a href="https://gitee.com/feiyangqingyun/QWidgetDemo" target="_blank" rel="noopener noreferrer">https://gitee.com/feiyangqingyun/QWidgetDemo</a></td></tr><tr><td>QtQuick/Qml开源demo集合</td><td><a href="https://gitee.com/jaredtao/TaoQuick" target="_blank" rel="noopener noreferrer">https://gitee.com/jaredtao/TaoQuick</a></td></tr><tr><td>qtcn</td><td><a href="http://www.qtcn.org" target="_blank" rel="noopener noreferrer">http://www.qtcn.org</a></td></tr><tr><td>豆子的空间</td><td><a href="https://www.devbean.net" target="_blank" rel="noopener noreferrer">https://www.devbean.net</a></td></tr><tr><td>yafeilinux</td><td><a href="http://www.qter.org" target="_blank" rel="noopener noreferrer">http://www.qter.org</a></td></tr><tr><td>一去二三里</td><td><a href="http://blog.csdn.net/liang19890820" target="_blank" rel="noopener noreferrer">http://blog.csdn.net/liang19890820</a></td></tr><tr><td>乌托邦2号</td><td><a href="http://blog.csdn.net/taiyang1987912" target="_blank" rel="noopener noreferrer">http://blog.csdn.net/taiyang1987912</a></td></tr><tr><td>foruok</td><td><a href="http://blog.csdn.net/foruok" target="_blank" rel="noopener noreferrer">http://blog.csdn.net/foruok</a></td></tr><tr><td>jason</td><td><a href="http://blog.csdn.net/wsj18808050" target="_blank" rel="noopener noreferrer">http://blog.csdn.net/wsj18808050</a></td></tr><tr><td>朝十晚八</td><td><a href="http://www.cnblogs.com/swarmbees" target="_blank" rel="noopener noreferrer">http://www.cnblogs.com/swarmbees</a></td></tr><tr><td>BIG_C_GOD</td><td><a href="http://blog.csdn.net/big_c_god" target="_blank" rel="noopener noreferrer">http://blog.csdn.net/big_c_god</a></td></tr><tr><td>公孙二狗</td><td><a href="https://qtdebug.com/qtbook" target="_blank" rel="noopener noreferrer">https://qtdebug.com/qtbook</a></td></tr><tr><td>雨田哥</td><td><a href="https://blog.csdn.net/ly305750665" target="_blank" rel="noopener noreferrer">https://blog.csdn.net/ly305750665</a></td></tr><tr><td>郑天佐</td><td><a href="https://blog.csdn.net/zhengtianzuo06" target="_blank" rel="noopener noreferrer">https://blog.csdn.net/zhengtianzuo06</a></td></tr><tr><td>寒山-居士</td><td><a href="https://blog.csdn.net/esonpo" target="_blank" rel="noopener noreferrer">https://blog.csdn.net/esonpo</a></td></tr><tr><td>feiyangqingyun</td><td><a href="https://blog.csdn.net/feiyangqingyun" target="_blank" rel="noopener noreferrer">https://blog.csdn.net/feiyangqingyun</a></td></tr><tr><td>前行中小猪</td><td><a href="http://blog.csdn.net/goforwardtostep" target="_blank" rel="noopener noreferrer">http://blog.csdn.net/goforwardtostep</a></td></tr><tr><td>涛哥的知乎专栏</td><td><a href="https://zhuanlan.zhihu.com/TaoQt" target="_blank" rel="noopener noreferrer">https://zhuanlan.zhihu.com/TaoQt</a></td></tr><tr><td>Qt君</td><td><a href="https://blog.csdn.net/nicai_xiaoqinxi" target="_blank" rel="noopener noreferrer">https://blog.csdn.net/nicai_xiaoqinxi</a></td></tr><tr><td>Qt老外视频教程</td><td><a href="http://space.bilibili.com/2592237/#!/index" target="_blank" rel="noopener noreferrer">http://space.bilibili.com/2592237/#!/index</a></td></tr><tr><td>Qt维基补充文档</td><td><a href="https://wiki.qt.io/Main" target="_blank" rel="noopener noreferrer">https://wiki.qt.io/Main</a></td></tr><tr><td>Qt源码查看网站</td><td><a href="https://code.woboq.org/qt5" target="_blank" rel="noopener noreferrer">https://code.woboq.org/qt5</a></td></tr><tr><td>Qt官方下载地址</td><td><a href="https://download.qt.io" target="_blank" rel="noopener noreferrer">https://download.qt.io</a></td></tr><tr><td>Qt官方下载新地址</td><td><a href="https://download.qt.io/new_archive/qt/" target="_blank" rel="noopener noreferrer">https://download.qt.io/new_archive/qt/</a></td></tr><tr><td>Qt国内镜像下载地址</td><td><a href="https://mirrors.cloud.tencent.com/qt" target="_blank" rel="noopener noreferrer">https://mirrors.cloud.tencent.com/qt</a></td></tr><tr><td>Qt安装包下载地址</td><td><a href="http://qthub.com/download/" target="_blank" rel="noopener noreferrer">http://qthub.com/download/</a> (超过1000多个，由Qt君整理)</td></tr><tr><td>精美图表控件QWT</td><td><a href="http://qwt.sourceforge.net/" target="_blank" rel="noopener noreferrer">http://qwt.sourceforge.net/</a></td></tr><tr><td>精美图表控件QCustomPlot</td><td><a href="https://www.qcustomplot.com/" target="_blank" rel="noopener noreferrer">https://www.qcustomplot.com/</a></td></tr><tr><td>免费图标下载</td><td><a href="http://www.easyicon.net/" target="_blank" rel="noopener noreferrer">http://www.easyicon.net/</a></td></tr><tr><td>图形字体下载</td><td><a href="https://www.iconfont.cn/" target="_blank" rel="noopener noreferrer">https://www.iconfont.cn/</a></td></tr><tr><td>漂亮界面网站</td><td><a href="https://www.ui.cn/" target="_blank" rel="noopener noreferrer">https://www.ui.cn/</a></td></tr></tbody></table></div>
+<div class="table-container" tabindex="0" role="region" aria-label="数据表格"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>网址</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QtWidget开源demo集合</td>
+<td><a href="https://gitee.com/feiyangqingyun/QWidgetDemo" target="_blank" rel="noopener noreferrer">https://gitee.com/feiyangqingyun/QWidgetDemo</a></td>
+</tr>
+<tr>
+<td>QtQuick/Qml开源demo集合</td>
+<td><a href="https://gitee.com/jaredtao/TaoQuick" target="_blank" rel="noopener noreferrer">https://gitee.com/jaredtao/TaoQuick</a></td>
+</tr>
+<tr>
+<td>qtcn</td>
+<td><a href="http://www.qtcn.org" target="_blank" rel="noopener noreferrer">http://www.qtcn.org</a></td>
+</tr>
+<tr>
+<td>豆子的空间</td>
+<td><a href="https://www.devbean.net" target="_blank" rel="noopener noreferrer">https://www.devbean.net</a></td>
+</tr>
+<tr>
+<td>yafeilinux</td>
+<td><a href="http://www.qter.org" target="_blank" rel="noopener noreferrer">http://www.qter.org</a></td>
+</tr>
+<tr>
+<td>一去二三里</td>
+<td><a href="http://blog.csdn.net/liang19890820" target="_blank" rel="noopener noreferrer">http://blog.csdn.net/liang19890820</a></td>
+</tr>
+<tr>
+<td>乌托邦2号</td>
+<td><a href="http://blog.csdn.net/taiyang1987912" target="_blank" rel="noopener noreferrer">http://blog.csdn.net/taiyang1987912</a></td>
+</tr>
+<tr>
+<td>foruok</td>
+<td><a href="http://blog.csdn.net/foruok" target="_blank" rel="noopener noreferrer">http://blog.csdn.net/foruok</a></td>
+</tr>
+<tr>
+<td>jason</td>
+<td><a href="http://blog.csdn.net/wsj18808050" target="_blank" rel="noopener noreferrer">http://blog.csdn.net/wsj18808050</a></td>
+</tr>
+<tr>
+<td>朝十晚八</td>
+<td><a href="http://www.cnblogs.com/swarmbees" target="_blank" rel="noopener noreferrer">http://www.cnblogs.com/swarmbees</a></td>
+</tr>
+<tr>
+<td>BIG_C_GOD</td>
+<td><a href="http://blog.csdn.net/big_c_god" target="_blank" rel="noopener noreferrer">http://blog.csdn.net/big_c_god</a></td>
+</tr>
+<tr>
+<td>公孙二狗</td>
+<td><a href="https://qtdebug.com/qtbook" target="_blank" rel="noopener noreferrer">https://qtdebug.com/qtbook</a></td>
+</tr>
+<tr>
+<td>雨田哥</td>
+<td><a href="https://blog.csdn.net/ly305750665" target="_blank" rel="noopener noreferrer">https://blog.csdn.net/ly305750665</a></td>
+</tr>
+<tr>
+<td>郑天佐</td>
+<td><a href="https://blog.csdn.net/zhengtianzuo06" target="_blank" rel="noopener noreferrer">https://blog.csdn.net/zhengtianzuo06</a></td>
+</tr>
+<tr>
+<td>寒山-居士</td>
+<td><a href="https://blog.csdn.net/esonpo" target="_blank" rel="noopener noreferrer">https://blog.csdn.net/esonpo</a></td>
+</tr>
+<tr>
+<td>feiyangqingyun</td>
+<td><a href="https://blog.csdn.net/feiyangqingyun" target="_blank" rel="noopener noreferrer">https://blog.csdn.net/feiyangqingyun</a></td>
+</tr>
+<tr>
+<td>前行中小猪</td>
+<td><a href="http://blog.csdn.net/goforwardtostep" target="_blank" rel="noopener noreferrer">http://blog.csdn.net/goforwardtostep</a></td>
+</tr>
+<tr>
+<td>涛哥的知乎专栏</td>
+<td><a href="https://zhuanlan.zhihu.com/TaoQt" target="_blank" rel="noopener noreferrer">https://zhuanlan.zhihu.com/TaoQt</a></td>
+</tr>
+<tr>
+<td>Qt君</td>
+<td><a href="https://blog.csdn.net/nicai_xiaoqinxi" target="_blank" rel="noopener noreferrer">https://blog.csdn.net/nicai_xiaoqinxi</a></td>
+</tr>
+<tr>
+<td>Qt老外视频教程</td>
+<td><a href="http://space.bilibili.com/2592237/#!/index" target="_blank" rel="noopener noreferrer">http://space.bilibili.com/2592237/#!/index</a></td>
+</tr>
+<tr>
+<td>Qt维基补充文档</td>
+<td><a href="https://wiki.qt.io/Main" target="_blank" rel="noopener noreferrer">https://wiki.qt.io/Main</a></td>
+</tr>
+<tr>
+<td>Qt源码查看网站</td>
+<td><a href="https://code.woboq.org/qt5" target="_blank" rel="noopener noreferrer">https://code.woboq.org/qt5</a></td>
+</tr>
+<tr>
+<td>Qt官方下载地址</td>
+<td><a href="https://download.qt.io" target="_blank" rel="noopener noreferrer">https://download.qt.io</a></td>
+</tr>
+<tr>
+<td>Qt官方下载新地址</td>
+<td><a href="https://download.qt.io/new_archive/qt/" target="_blank" rel="noopener noreferrer">https://download.qt.io/new_archive/qt/</a></td>
+</tr>
+<tr>
+<td>Qt国内镜像下载地址</td>
+<td><a href="https://mirrors.cloud.tencent.com/qt" target="_blank" rel="noopener noreferrer">https://mirrors.cloud.tencent.com/qt</a></td>
+</tr>
+<tr>
+<td>Qt安装包下载地址</td>
+<td><a href="http://qthub.com/download/" target="_blank" rel="noopener noreferrer">http://qthub.com/download/</a> (超过1000多个，由Qt君整理)</td>
+</tr>
+<tr>
+<td>精美图表控件QWT</td>
+<td><a href="http://qwt.sourceforge.net/" target="_blank" rel="noopener noreferrer">http://qwt.sourceforge.net/</a></td>
+</tr>
+<tr>
+<td>精美图表控件QCustomPlot</td>
+<td><a href="https://www.qcustomplot.com/" target="_blank" rel="noopener noreferrer">https://www.qcustomplot.com/</a></td>
+</tr>
+<tr>
+<td>免费图标下载</td>
+<td><a href="http://www.easyicon.net/" target="_blank" rel="noopener noreferrer">http://www.easyicon.net/</a></td>
+</tr>
+<tr>
+<td>图形字体下载</td>
+<td><a href="https://www.iconfont.cn/" target="_blank" rel="noopener noreferrer">https://www.iconfont.cn/</a></td>
+</tr>
+<tr>
+<td>漂亮界面网站</td>
+<td><a href="https://www.ui.cn/" target="_blank" rel="noopener noreferrer">https://www.ui.cn/</a></td>
+</tr>
+</tbody>
+</table></div>
 <h3 id="四其他">四、其他</h3>
 <ol>
 <li>C++入门书籍推荐《C++ primer plus》，进阶书籍推荐《C++ primer》。</li>
 <li>Qt入门书籍推荐霍亚飞的《Qt Creator快速入门》，Qt进阶书籍推荐官方的《C++ GUI Qt4编程》，qml书籍推荐《Qt5编程入门》。</li>
 <li>强烈推荐程序员自我修养和规划系列书《大话程序员》《程序员的成长课》《解忧程序员》，受益匪浅，受益终生！</li>
-</ol> </div> <footer class="article-footer" data-reader-share="true" data-pagefind-ignore="all"> <div class="timestamps"> <span>发布于 <time datetime="2020-09-09">2020-09-09</time></span>  </div> <div class="tag-row"> <span class="tag-label">标签：</span> <a class="article-tag" href="/tags/y2020/">#2020</a><a class="article-tag" href="/tags/%E8%BD%AC%E8%BD%BD/">#转载</a><a class="article-tag" href="/tags/Qt/">#Qt</a><a class="article-tag" href="/tags/C%2B%2B/">#C++</a><a class="article-tag" href="/tags/%E7%AC%94%E8%AE%B0/">#笔记</a> </div> <div class="share-row"> <span class="share-label">分享文章</span> <a class="share-btn share-x" href="https://twitter.com/intent/tweet?text=10%E5%B9%B4Qt%E5%BC%80%E5%8F%91%E7%BB%8F%E9%AA%8C%E6%80%BB%E7%BB%93&#38;url=https%3A%2F%2Fblog.amoswu.top%2Fposts%2F6ae9%2F" target="_blank" rel="noopener noreferrer" aria-label="在 X 上分享文章"> <svg class="share-icon" aria-hidden="true" viewBox="0 0 24 24"> <path fill="currentColor" d="M18.9 2H22l-6.77 7.74L23.2 22h-6.24l-4.89-6.39L6.48 22H3.36l7.25-8.29L2.96 2H9.36l4.42 5.84L18.9 2Zm-1.1 17.84h1.72L8.42 4.05H6.58L17.8 19.84Z"></path> </svg> <span>分享到 X</span> </a> <button type="button" class="share-btn share-native" id="share-native" hidden> <svg class="share-icon" aria-hidden="true" viewBox="0 0 24 24"> <path d="M12 3v12m0-12 4 4m-4-4L8 7M5 11v8h14v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path> </svg> <span>系统分享</span> </button> <button type="button" class="share-btn copy article-copy" id="copy-link" data-copy-scope="article" aria-label="复制文章链接"> <svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#link"></use></svg><span class="share-text">复制链接</span> </button> <span class="share-status" id="share-status" role="status"></span> </div> <div class="license">
+</ol> </div> <footer class="article-footer" data-reader-share="true" data-pagefind-ignore="all"> <div class="timestamps"> <span>发布于 <time datetime="2020-09-09">2020-09-09</time></span>  </div> <div class="tag-row"> <span class="tag-label">标签：</span> <a class="article-tag" href="/tags/y2020/">#2020</a><a class="article-tag" href="/tags/%E8%BD%AC%E8%BD%BD/">#转载</a><a class="article-tag" href="/tags/Qt/">#Qt</a><a class="article-tag" href="/tags/C%2B%2B/">#C++</a><a class="article-tag" href="/tags/%E7%AC%94%E8%AE%B0/">#笔记</a> </div> <div class="share-row"> <span class="share-label">分享文章</span> <a class="share-btn share-x" href="https://twitter.com/intent/tweet?text=10%E5%B9%B4Qt%E5%BC%80%E5%8F%91%E7%BB%8F%E9%AA%8C%E6%80%BB%E7%BB%93&amp;url=https%3A%2F%2Fblog.amoswu.top%2Fposts%2F6ae9%2F" target="_blank" rel="noopener noreferrer" aria-label="在 X 上分享文章"> <svg class="share-icon" aria-hidden="true" viewBox="0 0 24 24"> <path fill="currentColor" d="M18.9 2H22l-6.77 7.74L23.2 22h-6.24l-4.89-6.39L6.48 22H3.36l7.25-8.29L2.96 2H9.36l4.42 5.84L18.9 2Zm-1.1 17.84h1.72L8.42 4.05H6.58L17.8 19.84Z"></path> </svg> <span>分享到 X</span> </a> <button type="button" class="share-btn share-native" id="share-native" hidden> <svg class="share-icon" aria-hidden="true" viewBox="0 0 24 24"> <path d="M12 3v12m0-12 4 4m-4-4L8 7M5 11v8h14v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path> </svg> <span>系统分享</span> </button> <button type="button" class="share-btn copy article-copy" id="copy-link" data-copy-scope="article" aria-label="复制文章链接"> <svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#link"></use></svg><span class="share-text">复制链接</span> </button> <span class="share-status" id="share-status" role="status"></span> </div> <div class="license">
 本文采用 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener noreferrer">CC BY-SA 4.0</a>
 协议，转载请署名并以相同协议共享。 </div> </footer> <nav class="post-nav" data-pagefind-ignore="all" aria-label="文章翻页"><a class="post-nav-item prev" rel="prev" href="/posts/f455/"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">浅谈互联网下载查毒</span></a><a class="post-nav-item next" rel="next" href="/posts/17b0/"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">Qt 动态链接库</span></a></nav> <section class="comments comment-section" data-pagefind-ignore="all" id="comments" aria-labelledby="comments-title" data-astro-cid-qdzwzgpn><h2 id="comments-title" data-astro-cid-qdzwzgpn>评论</h2><div class="giscus giscus-wrap" data-astro-cid-qdzwzgpn><script src="https://giscus.app/client.js" data-repo="Amoswuuuu/amoswuuuu.github.io" data-repo-id="MDEwOlJlcG9zaXRvcnkzMjg3MDYxMDU=" data-category="Announcements" data-category-id="DIC_kwDOE5eoOc4C1owm" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="zh-CN" data-loading="lazy" crossorigin="anonymous" async></script></div></section><script type="module">const t=document.querySelector(".comment-section .giscus-wrap");if(t){const e=()=>{const s=t.querySelector(".giscus-frame"),n=document.documentElement.dataset.theme==="dark"?"dark":"light";s?.contentWindow?.postMessage({giscus:{setConfig:{theme:n}}},"https://giscus.app")};t.addEventListener("load",e,!0),new MutationObserver(e).observe(document.documentElement,{attributes:!0,attributeFilter:["data-theme"]}),e()}</script> </div> <aside class="rail" data-pagefind-ignore="all" aria-label="阅读辅助"> <div class="outline-head"> <svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#list"></use></svg> <h2>文章目录</h2> <output id="percent" aria-live="off">0%</output> </div> <nav class="toc" aria-label="文章目录"> <a data-level="h3" href="#%E4%B8%80%E5%BC%80%E5%8F%91%E7%BB%8F%E9%AA%8C%E6%80%BB%E7%BB%93">一、开发经验总结</a><a data-level="h3" href="#%E4%BA%8C%E5%85%B6%E4%BB%96%E7%BB%8F%E9%AA%8C">二、其他经验</a><a data-level="h3" href="#%E4%B8%89%E5%AD%A6%E4%B9%A0%E8%B5%84%E6%BA%90%E6%8E%A8%E8%8D%90">三、学习资源推荐</a><a data-level="h3" href="#%E5%9B%9B%E5%85%B6%E4%BB%96">四、其他</a> </nav> <div class="read-tools" role="group" aria-label="阅读工具"> <div class="font-control"> <button type="button" class="reader-tool reader-aa" id="font-toggle" aria-label="正文字号" title="正文字号" aria-expanded="false" aria-controls="font-panel"> <span aria-hidden="true">Aa</span> </button> <div class="font-panel" id="font-panel" role="group" aria-label="调整正文字号" hidden> <div class="font-panel-head"><span>正文字号</span><output id="font-size">19</output></div> <div class="font-steps"> <button type="button" class="reader-tool" id="smaller" aria-label="减小字号" title="减小字号"> <svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#minus"></use></svg> </button> <button type="button" class="font-reset" id="reset-font">复位</button> <button type="button" class="reader-tool" id="larger" aria-label="增大字号" title="增大字号"> <svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#plus"></use></svg> </button> </div> </div> </div> <button type="button" class="reader-tool copy" id="copy-section" data-copy-scope="section" aria-label="复制文章链接" title="复制文章链接"> <svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#link"></use></svg> </button> <button type="button" class="reader-tool" id="focus-tool" data-reading-action="focus" aria-label="专注阅读" title="专注阅读" aria-pressed="false"> <svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#book"></use></svg> </button> </div> </aside> </div> </div> <div class="reader-bar" data-pagefind-ignore="all" role="group" aria-label="移动端阅读工具"> <button type="button" class="reader-bar-action" id="open-toc" aria-label="打开文章目录" aria-haspopup="dialog" aria-controls="mobile-toc"> <svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#list"></use></svg><span>目录</span> </button> <span id="current"></span> <button type="button" class="reader-bar-action reader-aa" id="settings" aria-label="阅读设置" aria-haspopup="dialog" aria-controls="mobile-settings"> <span aria-hidden="true">Aa</span> </button> <button type="button" class="reader-bar-action copy" data-copy-scope="section" aria-label="复制文章链接" title="复制文章链接"> <svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#link"></use></svg> </button> </div> <dialog id="mobile-toc" class="reader-sheet" data-pagefind-ignore="all" aria-labelledby="mobile-toc-title"> <div class="sheet-title"> <span id="mobile-toc-title">文章目录</span> <button type="button" class="reader-tool" id="hide-toc" aria-label="关闭目录"><svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#x"></use></svg></button> </div> <nav class="toc" aria-label="文章目录"> <a data-level="h3" href="#%E4%B8%80%E5%BC%80%E5%8F%91%E7%BB%8F%E9%AA%8C%E6%80%BB%E7%BB%93">一、开发经验总结</a><a data-level="h3" href="#%E4%BA%8C%E5%85%B6%E4%BB%96%E7%BB%8F%E9%AA%8C">二、其他经验</a><a data-level="h3" href="#%E4%B8%89%E5%AD%A6%E4%B9%A0%E8%B5%84%E6%BA%90%E6%8E%A8%E8%8D%90">三、学习资源推荐</a><a data-level="h3" href="#%E5%9B%9B%E5%85%B6%E4%BB%96">四、其他</a> </nav> </dialog> <dialog id="mobile-settings" class="reader-sheet" data-pagefind-ignore="all" aria-labelledby="mobile-settings-title"> <div class="sheet-title"> <span id="mobile-settings-title">阅读设置</span> <button type="button" class="reader-tool" id="hide-settings" aria-label="关闭设置"><svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#x"></use></svg></button> </div> <div class="mobile-setting-group"> <div class="mobile-setting-label"><span>正文字号</span><output id="mobile-size">19</output></div> <div class="mobile-size-row" role="group" aria-label="调整正文字号"> <button type="button" id="size-minus" aria-label="减小字号">A−</button> <button type="button" id="size-reset">复位</button> <button type="button" id="size-plus" aria-label="增大字号">A＋</button> </div> </div> <div class="mobile-reading-actions"> <button type="button" id="mobile-focus" data-reading-action="focus" aria-pressed="false"> <svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#book"></use></svg><span>进入专注阅读</span> </button> </div> </dialog> <button type="button" id="exit" data-pagefind-ignore="all" hidden><svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#x"></use></svg><span>退出专注阅读</span></button> </article>  </main> <footer class="footer"> <div class="footer-inner"> <p>
-© 2018-2026 <a href="/">Amos</a>  · <span class="muted">Powered by </span><a href="https://astro.build" target="_blank" rel="noopener">Astro</a>  · <a href="https://github.com/Amoswuuuu/Inkwell" target="_blank" rel="noopener">Inkwell</a>  </p> <p class="footer-sub"> <a href="/lab/">交互实验室</a>  · <a href="/rss.xml">RSS</a>  · <a href="/sitemap-index.xml">Sitemap</a>  </p> </div> </footer> <dialog id="find" data-timezone="Asia/Shanghai" aria-label="搜索文章或章节"> <div class="field"> <svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#search"></use></svg> <input id="query" type="search" autocomplete="off" placeholder="搜索标题、正文、章节和标签" aria-label="输入关键词" autofocus> <button type="button" class="icon-btn" id="close-find" aria-label="关闭搜索" title="关闭搜索"><svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#x"></use></svg></button> </div> <div id="suggest"> <span>试试搜索</span> <div><button type="button">原创</button><button type="button">Qt</button><button type="button">笔记</button><button type="button">C++</button></div> </div> <p role="status" id="report"></p> <div id="results"></div> </dialog> <dialog id="lightbox" aria-label="查看原图"> <img alt=""> <button type="button" class="icon-btn" id="close-image" aria-label="关闭图片" title="关闭图片"><svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#x"></use></svg></button> </dialog> <div id="toast" role="status"></div> <button type="button" id="top" aria-label="返回顶部" title="返回顶部" hidden><svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#up"></use></svg></button> <script type="module" src="/ui/site.js?v=2.1.1"></script><script type="module" src="/ui/reading.js?v=2.1.1"></script><script type="module" src="/ui/markdown.js?v=2.1.1"></script><script type="module" src="/ui/extensions.js?v=2.1.1"></script> </body> </html>
+© 2018-2027 <a href="/">Amos</a>  · <span class="muted">Powered by </span><a href="https://astro.build" target="_blank" rel="noopener">Astro</a>  · <a href="https://github.com/Amoswuuuu/Inkwell" target="_blank" rel="noopener">Inkwell</a>  </p> <p class="footer-sub"> <a href="/lab/">交互实验室</a>  · <a href="/rss.xml">RSS</a>  · <a href="/sitemap-index.xml">Sitemap</a>  </p> </div> </footer> <dialog id="find" data-timezone="Asia/Shanghai" aria-label="搜索文章或章节"> <div class="field"> <svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#search"></use></svg> <input id="query" type="search" autocomplete="off" placeholder="搜索标题、正文、章节和标签" aria-label="输入关键词" autofocus> <button type="button" class="icon-btn" id="close-find" aria-label="关闭搜索" title="关闭搜索"><svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#x"></use></svg></button> </div> <div id="suggest"> <span>试试搜索</span> <div><button type="button">原创</button><button type="button">Qt</button><button type="button">笔记</button><button type="button">随笔</button></div> </div> <p role="status" id="report"></p> <div id="results"></div> </dialog> <dialog id="lightbox" aria-label="查看原图"> <img alt=""> <button type="button" class="icon-btn" id="close-image" aria-label="关闭图片" title="关闭图片"><svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#x"></use></svg></button> </dialog> <div id="toast" role="status"></div> <button type="button" id="top" aria-label="返回顶部" title="返回顶部" hidden><svg class="ico" aria-hidden="true" focusable="false"><use href="/ui/icons.svg#up"></use></svg></button> <script type="module" src="/ui/site.js?v=2.1.1"></script><script type="module" src="/ui/reading.js?v=2.1.1"></script><script type="module" src="/ui/markdown.js?v=2.1.1"></script><script type="module" src="/ui/extensions.js?v=2.1.1"></script> </body> </html>

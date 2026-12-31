@@ -1,8 +1,8 @@
 {
   "status": "ok",
   "themeVersion": "2.1.1",
-  "timestamp": "2026-12-28T08:46:42.828Z",
-  "buildTimestamp": "2026-12-28T08:46:42.825Z",
+  "timestamp": "2026-12-31T17:06:31.612Z",
+  "buildTimestamp": "2026-12-31T17:06:31.611Z",
   "site": {
     "name": "Amos' Blog",
     "url": "https://blog.amoswu.top",
@@ -11,15 +11,15 @@
     "startDate": "2018-10-10"
   },
   "stats": {
-    "posts": 23,
-    "categories": 9,
-    "tags": 28,
-    "totalWords": 111185
+    "posts": 24,
+    "categories": 10,
+    "tags": 30,
+    "totalWords": 119030
   },
   "latestPost": {
-    "title": "制度塑造繁荣：2024年诺贝尔经济学奖的跨时代启示",
-    "date": "2026-02-04T00:00:00.000Z",
-    "url": "https://blog.amoswu.top/posts/b24a/"
+    "title": "十年，在流动的世界里重塑锚点",
+    "date": "2026-12-31T15:59:00.000Z",
+    "url": "https://blog.amoswu.top/posts/decade2026/"
   },
   "feeds": {
     "rss": "https://blog.amoswu.top/rss.xml",
